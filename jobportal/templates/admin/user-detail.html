@@ -1,0 +1,317 @@
+
+{% extends 'master/base.html' %}
+{% load static %}
+
+{% block title %}
+User Details | NextGen Jobs
+{% endblock title %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/user-detail.css' %}">
+{% endblock extra_css %}
+
+{% block content %}
+
+<section class="user-detail-section">
+
+    <div class="container">
+
+        <!-- PAGE HEADER -->
+        <div class="detail-page-header">
+            <div>
+                <h2>User Details</h2>
+                <p>View registered user information and account details.</p>
+            </div>
+
+            <a href="{% url 'user_management_view' %}" class="btn btn-outline-primary">
+                <i class="bi bi-arrow-left"></i> Back to Users
+            </a>
+        </div>
+
+        <!-- USER PROFILE CARD -->
+        <div class="user-profile-card">
+
+            <div class="profile-cover"></div>
+
+            <div class="profile-main">
+
+                <!-- PROFILE AVATAR -->
+                <div class="profile-avatar">
+
+                    {% if target_user.user_type == 'Recruiter' %}
+
+                        {% if target_user.recruiter_profile.logo %}
+                            <img
+                                src="{{ target_user.recruiter_profile.logo.url }}"
+                                alt="Company Logo"
+                            >
+                        {% else %}
+                            <span>{{ target_user.username|first|upper }}</span>
+                        {% endif %}
+
+                    {% elif target_user.user_type == 'Seeker' %}
+
+                        {% if target_user.seeker_profile.profile_image %}
+                            <img
+                                src="{{ target_user.seeker_profile.profile_image.url }}"
+                                alt="Profile Picture"
+                            >
+                        {% else %}
+                            <span>{{ target_user.username|first|upper }}</span>
+                        {% endif %}
+
+                    {% else %}
+                        <span>{{ target_user.username|first|upper }}</span>
+                    {% endif %}
+
+                </div>
+
+                <!-- PROFILE HEADING -->
+                <div class="profile-heading">
+
+                    <h3>
+                        {{ target_user.display_name|default:target_user.username }}
+                    </h3>
+
+                    <p>@{{ target_user.username }}</p>
+
+                    {% if target_user.is_staff %}
+                        <span class="detail-role admin-role">
+                            <i class="bi bi-shield-check"></i> Admin
+                        </span>
+                    {% elif target_user.user_type == 'Recruiter' %}
+                        <span class="detail-role recruiter-role">
+                            <i class="bi bi-building"></i> Recruiter
+                        </span>
+                    {% else %}
+                        <span class="detail-role seeker-role">
+                            <i class="bi bi-person"></i> Job Seeker
+                        </span>
+                    {% endif %}
+
+                </div>
+
+                <!-- ACCOUNT STATUS -->
+                <div class="profile-account-status">
+
+                    {% if target_user.is_active %}
+                        <span class="detail-status active-status">
+                            <i class="bi bi-check-circle-fill"></i> Active Account
+                        </span>
+                    {% else %}
+                        <span class="detail-status inactive-status">
+                            <i class="bi bi-x-circle-fill"></i> Inactive Account
+                        </span>
+                    {% endif %}
+
+                </div>
+
+            </div>
+        </div>
+
+        <!-- INFORMATION CARDS -->
+        <div class="row g-4 mt-2">
+
+            <!-- PERSONAL INFORMATION -->
+            <div class="col-lg-6">
+
+                <div class="detail-info-card">
+
+                    <div class="detail-card-header">
+                        <i class="bi bi-person-lines-fill"></i>
+                        <h5>Personal Information</h5>
+                    </div>
+
+                    <div class="detail-info-list">
+
+                        <div class="detail-info-item">
+                            <span>Full Name</span>
+                            <strong>{{ target_user.display_name|default:"Not provided" }}</strong>
+                        </div>
+
+                        <div class="detail-info-item">
+                            <span>Username</span>
+                            <strong>{{ target_user.username }}</strong>
+                        </div>
+
+                        <div class="detail-info-item">
+                            <span>Email Address</span>
+                            <strong>{{ target_user.email|default:"Not provided" }}</strong>
+                        </div>
+
+                        <div class="detail-info-item">
+                            <span>Mobile Number</span>
+                            <strong>{{ target_user.mobile_number|default:"Not provided" }}</strong>
+                        </div>
+
+                        <div class="detail-info-item">
+                            <span>User Type</span>
+                            <strong>{{ target_user.user_type|default:"Not assigned" }}</strong>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- ACCOUNT INFORMATION -->
+            <div class="col-lg-6">
+
+                <div class="detail-info-card">
+
+                    <div class="detail-card-header">
+                        <i class="bi bi-shield-lock"></i>
+                        <h5>Account Information</h5>
+                    </div>
+
+                    <div class="detail-info-list">
+
+                        <div class="detail-info-item">
+                            <span>Account Status</span>
+
+                            {% if target_user.is_active %}
+                                <strong class="text-success">Active</strong>
+                            {% else %}
+                                <strong class="text-danger">Inactive</strong>
+                            {% endif %}
+                        </div>
+
+                        <div class="detail-info-item">
+                            <span>Staff Permission</span>
+                            <strong>
+                                {% if target_user.is_staff %}Yes{% else %}No{% endif %}
+                            </strong>
+                        </div>
+
+                        <div class="detail-info-item">
+                            <span>Superuser</span>
+                            <strong>
+                                {% if target_user.is_superuser %}Yes{% else %}No{% endif %}
+                            </strong>
+                        </div>
+
+                        <div class="detail-info-item">
+                            <span>Date Joined</span>
+                            <strong>{{ target_user.date_joined|date:"d M Y, h:i A" }}</strong>
+                        </div>
+
+                        <div class="detail-info-item">
+                            <span>Last Login</span>
+                            <strong>
+                                {% if target_user.last_login %}
+                                    {{ target_user.last_login|date:"d M Y, h:i A" }}
+                                {% else %}
+                                    Never logged in
+                                {% endif %}
+                            </strong>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROFESSIONAL INFORMATION -->
+            <div class="col-12">
+
+                <div class="detail-info-card">
+
+                    <div class="detail-card-header">
+                        <i class="bi bi-briefcase"></i>
+                        <h5>Professional Information</h5>
+                    </div>
+
+                    <div class="professional-info">
+
+                        {% if target_user.user_type == 'Recruiter' %}
+
+                            {% if target_user.recruiter_profile %}
+
+                                <div class="detail-info-item">
+                                    <span>Company Name</span>
+                                    <strong>
+                                        {{ target_user.recruiter_profile.company_name|default:"Not provided" }}
+                                    </strong>
+                                </div>
+
+                                <div class="detail-info-item">
+                                    <span>Company Address</span>
+                                    <strong>
+                                        {{ target_user.recruiter_profile.address|default:"Not provided" }}
+                                    </strong>
+                                </div>
+
+                                <div class="detail-info-item">
+                                    <span>Company Contact</span>
+                                    <strong>
+                                        {{ target_user.recruiter_profile.contact|default:"Not provided" }}
+                                    </strong>
+                                </div>
+
+                            {% else %}
+                                <p class="text-muted mb-0">
+                                    Recruiter profile has not been created.
+                                </p>
+                            {% endif %}
+
+                        {% elif target_user.user_type == 'Seeker' %}
+
+                            {% if target_user.seeker_profile %}
+
+                                <div class="detail-info-item">
+                                    <span>Profile Name</span>
+                                    <strong>
+                                        {{ target_user.seeker_profile.name|default:"Not provided" }}
+                                    </strong>
+                                </div>
+
+                                <div class="detail-info-item">
+                                    <span>Address</span>
+                                    <strong>
+                                        {{ target_user.seeker_profile.address|default:"Not provided" }}
+                                    </strong>
+                                </div>
+
+                                <div class="detail-info-item">
+                                    <span>Contact</span>
+                                    <strong>
+                                        {{ target_user.seeker_profile.contact|default:"Not provided" }}
+                                    </strong>
+                                </div>
+
+                                <div class="detail-info-item">
+                                    <span>Skills</span>
+                                    <strong>
+                                        {{ target_user.seeker_profile.skills_set|default:"Not provided" }}
+                                    </strong>
+                                </div>
+
+                            {% else %}
+                                <p class="text-muted mb-0">
+                                    Seeker profile has not been created.
+                                </p>
+                            {% endif %}
+
+                        {% else %}
+                            <p class="text-muted mb-0">
+                                No additional professional information available.
+                            </p>
+                        {% endif %}
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- FOOTER ACTION -->
+        <div class="detail-footer-action">
+
+            <a href="{% url 'user_management_view' %}" class="btn btn-primary">
+                <i class="bi bi-people"></i> Back to User Management
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock content %}

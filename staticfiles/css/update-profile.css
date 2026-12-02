@@ -1,0 +1,317 @@
+
+/* =====================================
+   PROFILE UPDATE SECTION
+===================================== */
+
+.profile-update-section {
+    background: #f5f8fc;
+    min-height: 85vh;
+    padding: 55px 0 70px;
+}
+
+.profile-update-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.profile-update-label {
+    display: inline-block;
+    color: #16a36a;
+    background: #e5f7ef;
+    padding: 8px 17px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.profile-update-heading h2 {
+    color: #172b4d;
+    font-size: 30px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.profile-update-heading p {
+    color: #778399;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* =====================================
+   MAIN CARD
+===================================== */
+
+.profile-update-card {
+    max-width: 850px;
+    margin: auto;
+    background: #ffffff;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid #e9eef5;
+    box-shadow: 0 12px 40px rgba(23, 43, 77, 0.07);
+}
+
+.profile-update-card-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 25px 35px;
+    background: linear-gradient(120deg, #0e8758, #16a36a);
+    color: #ffffff;
+}
+
+.header-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+    background: rgba(255, 255, 255, 0.17);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+}
+
+.profile-update-card-header h4 {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0 0 5px;
+}
+
+.profile-update-card-header p {
+    font-size: 13px;
+    margin: 0;
+    opacity: 0.85;
+}
+
+.profile-update-card-body {
+    padding: 35px;
+}
+
+/* =====================================
+   IMAGE PREVIEW
+===================================== */
+
+.image-preview-section {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 20px;
+    margin-bottom: 30px;
+    background: #f7fafc;
+    border: 1px dashed #cbd8e5;
+    border-radius: 14px;
+}
+
+.image-preview {
+    width: 105px;
+    height: 105px;
+    min-width: 105px;
+    border-radius: 50%;
+    background: #e6f5ee;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: 3px solid #ffffff;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.image-preview i {
+    font-size: 58px;
+    color: #16a36a;
+}
+
+.image-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.image-preview-info h6 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #172b4d;
+    margin-bottom: 6px;
+}
+
+.image-preview-info p {
+    font-size: 13px;
+    color: #7b8798;
+    margin-bottom: 8px;
+}
+
+.image-preview-hint {
+    font-size: 11px;
+    color: #16a36a;
+    font-weight: 600;
+}
+
+/* =====================================
+   FORM FIELDS
+===================================== */
+
+.profile-update-card .form-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #34445c;
+    margin-bottom: 8px;
+}
+
+.profile-update-card .form-control,
+.profile-update-card .form-select {
+    min-height: 47px;
+    border: 1px solid #dfe6ee;
+    border-radius: 9px;
+    padding: 11px 14px;
+    font-size: 14px;
+    box-shadow: none;
+    transition: 0.2s ease;
+}
+
+.profile-update-card textarea.form-control {
+    min-height: 110px;
+}
+
+.profile-update-card .form-control:focus,
+.profile-update-card .form-select:focus {
+    border-color: #16a36a;
+    box-shadow: 0 0 0 3px rgba(22, 163, 106, 0.10);
+}
+
+.profile-update-card input[type="file"] {
+    padding: 9px;
+    background: #ffffff;
+}
+
+.profile-update-card .form-text,
+.profile-update-card .helptext {
+    color: #8994a5;
+    font-size: 12px;
+}
+
+.profile-update-card .invalid-feedback {
+    font-size: 12px;
+}
+
+/* =====================================
+   ACTION BUTTONS
+===================================== */
+
+.profile-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    border-top: 1px solid #edf0f5;
+    padding-top: 25px;
+    margin-top: 30px;
+}
+
+.btn-cancel,
+.btn-save {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 23px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.btn-cancel {
+    color: #5e6b7e;
+    background: #f0f3f7;
+}
+
+.btn-cancel:hover {
+    color: #172b4d;
+    background: #e3e9f0;
+}
+
+.btn-save {
+    border: none;
+    color: #ffffff;
+    background: #16a36a;
+}
+
+.btn-save:hover {
+    color: #ffffff;
+    background: #108452;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(22, 163, 106, 0.2);
+}
+
+/* =====================================
+   SECURITY NOTE
+===================================== */
+
+.profile-update-note {
+    max-width: 850px;
+    margin: 20px auto 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    color: #7b8798;
+    font-size: 12px;
+}
+
+.profile-update-note i {
+    color: #16a36a;
+    font-size: 16px;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 576px) {
+
+    .profile-update-section {
+        padding: 35px 0 45px;
+    }
+
+    .profile-update-heading h2 {
+        font-size: 24px;
+    }
+
+    .profile-update-card-header {
+        padding: 20px;
+    }
+
+    .profile-update-card-body {
+        padding: 20px;
+    }
+
+    .image-preview-section {
+        padding: 14px;
+        gap: 14px;
+    }
+
+    .image-preview {
+        width: 80px;
+        height: 80px;
+        min-width: 80px;
+    }
+
+    .image-preview i {
+        font-size: 43px;
+    }
+
+    .profile-form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .btn-cancel,
+    .btn-save {
+        width: 100%;
+    }
+
+    .profile-update-note {
+        text-align: center;
+        padding: 0 12px;
+    }
+}

@@ -1,0 +1,605 @@
+
+{% extends 'master/base.html' %}
+
+{% block title %}
+{{ job.title }} | NextGen Jobs
+{% endblock title %}
+
+{% block extra_css %}
+<style>
+    .job-details-page {
+        background: #f8fafc;
+        min-height: 100vh;
+    }
+
+    .job-details-header {
+        background: linear-gradient(135deg, #e9f9f0, #f0fdf4);
+        padding: 45px 0;
+    }
+
+    .back-link {
+        text-decoration: none;
+        color: #15803d;
+        font-weight: 600;
+        font-size: 14px;
+    }
+
+    .back-link:hover {
+        color: #166534;
+    }
+
+    .job-header-card {
+        background: #fff;
+        border-radius: 20px;
+        padding: 30px;
+        display: flex;
+        align-items: center;
+        gap: 25px;
+        flex-wrap: wrap;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+    }
+
+    .company-logo {
+        width: 90px;
+        height: 90px;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        flex-shrink: 0;
+        background: #f8fafc;
+    }
+
+    .company-logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        padding: 8px;
+    }
+
+    .company-logo i {
+        font-size: 40px;
+        color: #16a36a;
+    }
+
+    .job-header-info {
+        flex: 1;
+        min-width: 220px;
+    }
+
+    .job-category-badge {
+        display: inline-block;
+        background: #e9f9f0;
+        color: #15803d;
+        padding: 6px 13px;
+        border-radius: 50px;
+        font-size: 12px;
+        font-weight: 700;
+        margin-bottom: 12px;
+    }
+
+    .job-header-info h1 {
+        font-size: 28px;
+        font-weight: 800;
+        color: #1e293b;
+        margin-bottom: 10px;
+    }
+
+    .job-header-info h5 {
+        color: #64748b;
+        font-size: 16px;
+        margin-bottom: 18px;
+    }
+
+    .job-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+        color: #64748b;
+        font-size: 13px;
+    }
+
+    .job-meta i {
+        color: #16a36a;
+        margin-right: 5px;
+    }
+
+    .job-header-action .btn {
+        border-radius: 50px;
+        padding: 11px 22px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .details-card {
+        background: #fff;
+        padding: 28px;
+        border-radius: 18px;
+        border: 1px solid #e9eef3;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.03);
+    }
+
+    .details-card h3 {
+        font-size: 19px;
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 22px;
+    }
+
+    .details-card h3 i {
+        color: #16a36a;
+        margin-right: 8px;
+    }
+
+    .job-description {
+        color: #64748b;
+        font-size: 15px;
+        line-height: 1.9;
+    }
+
+    .skills-list {
+        color: #64748b;
+        line-height: 1.8;
+    }
+
+    .info-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        padding: 14px 0;
+        border-bottom: 1px solid #f1f5f9;
+        font-size: 14px;
+    }
+
+    .info-row:last-child {
+        border-bottom: none;
+    }
+
+    .info-row span {
+        color: #64748b;
+    }
+
+    .info-row strong {
+        color: #334155;
+        text-align: right;
+    }
+
+    .company-card {
+        text-align: center;
+    }
+
+    .company-sidebar-logo {
+        width: 85px;
+        height: 85px;
+        border-radius: 16px;
+        border: 1px solid #e2e8f0;
+        background: #f8fafc;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        margin: 0 auto 18px;
+    }
+
+    .company-sidebar-logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        padding: 8px;
+    }
+
+    .company-sidebar-logo i {
+        font-size: 38px;
+        color: #16a36a;
+    }
+
+    .company-card h5 {
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 12px;
+    }
+
+    .company-card p {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .apply-sidebar {
+        background: linear-gradient(145deg, #ecfdf5, #ffffff);
+        border: 1px solid #bbf7d0;
+    }
+
+    .apply-sidebar h4 {
+        font-size: 19px;
+        font-weight: 700;
+        color: #166534;
+        margin-bottom: 12px;
+    }
+
+    .apply-sidebar p {
+        color: #64748b;
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .apply-sidebar .btn {
+        border-radius: 50px;
+        padding: 12px;
+        font-weight: 600;
+    }
+
+    @media (max-width: 768px) {
+        .job-header-card {
+            padding: 22px;
+        }
+
+        .job-header-info h1 {
+            font-size: 23px;
+        }
+
+        .job-header-action {
+            width: 100%;
+        }
+
+        .job-header-action .btn {
+            width: 100%;
+        }
+
+        .details-card {
+            padding: 22px;
+        }
+    }
+</style>
+{% endblock extra_css %}
+
+
+{% block content %}
+
+<div class="job-details-page">
+
+    <!-- PAGE HEADER -->
+    <section class="job-details-header">
+
+        <div class="container">
+
+            <div class="mb-3">
+                <a href="{% url 'browse_job_view' %}" class="back-link">
+                    <i class="bi bi-arrow-left me-1"></i>
+                    Back to Jobs
+                </a>
+            </div>
+
+            <div class="job-header-card">
+
+                <!-- Company Logo -->
+                <div class="company-logo">
+
+                    {% if job.posted_by.logo %}
+                        <img src="{{ job.posted_by.logo.url }}" alt="Company Logo">
+                    {% else %}
+                        <i class="bi bi-building"></i>
+                    {% endif %}
+
+                </div>
+
+
+                <!-- Job Information -->
+                <div class="job-header-info">
+
+                    <span class="job-category-badge">
+                        {{ job.category.name|default:"General" }}
+                    </span>
+
+                    <h1>
+                        {{ job.title|default:"Job Title Not Available" }}
+                    </h1>
+
+                    <h5>
+                        <i class="bi bi-building me-1"></i>
+                        {{ job.posted_by.company_name|default:"Company not available" }}
+                    </h5>
+
+                    <div class="job-meta">
+
+                        <span>
+                            <i class="bi bi-people"></i>
+                            {{ job.number_of_openings|default:"Not specified" }} Openings
+                        </span>
+
+                        <span>
+                            <i class="bi bi-cash-stack"></i>
+                            {% if job.salary %}
+                                {{ job.salary|floatformat:0 }} BDT
+                            {% else %}
+                                Negotiable
+                            {% endif %}
+                        </span>
+
+                        <span>
+                            <i class="bi bi-calendar-event"></i>
+                            Deadline:
+                            {% if job.deadline %}
+                                {{ job.deadline|date:"d M Y" }}
+                            {% else %}
+                                Not specified
+                            {% endif %}
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Header Action -->
+                <div class="job-header-action">
+
+                    {% if request.user.is_authenticated and request.user.user_type == 'Recruiter' %}
+
+                        {% if job.posted_by.recruiter_id == request.user.id %}
+
+                            <a href="{% url 'update_job_view' job.id %}"
+                               class="btn btn-outline-success">
+
+                                <i class="bi bi-pencil me-1"></i>
+                                Edit Job
+
+                            </a>
+
+                        {% endif %}
+
+                    {% elif request.user.is_authenticated and request.user.user_type == 'Seeker' %}
+
+                        {% if already_applied %}
+
+                            <button class="btn btn-secondary" disabled>
+                                <i class="bi bi-check-circle me-1"></i>
+                                Already Applied
+                            </button>
+
+                        {% elif job.deadline and job.deadline < today %}
+
+                            <button class="btn btn-secondary" disabled>
+                                Application Closed
+                            </button>
+
+                        {% else %}
+
+                            <a href="{% url 'apply_job_view' job.id %}"
+                               class="btn btn-success">
+
+                                Apply Now
+                                <i class="bi bi-arrow-right ms-1"></i>
+
+                            </a>
+
+                        {% endif %}
+
+                    {% elif not request.user.is_authenticated %}
+
+                        <a href="{% url 'login_view' %}" class="btn btn-success">
+                            Login to Apply
+                        </a>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- JOB INFORMATION -->
+    <section class="container py-5">
+
+        <div class="row g-4">
+
+
+            <!-- MAIN CONTENT -->
+            <div class="col-lg-8">
+
+
+                <!-- JOB DESCRIPTION -->
+                <div class="details-card mb-4">
+
+                    <h3>
+                        <i class="bi bi-file-text"></i>
+                        Job Description
+                    </h3>
+
+                    <div class="job-description">
+
+                        {{ job.description|default:"No job description provided."|linebreaks }}
+
+                    </div>
+
+                </div>
+
+
+                <!-- REQUIRED SKILLS -->
+                <div class="details-card mb-4">
+
+                    <h3>
+                        <i class="bi bi-lightbulb"></i>
+                        Required Skills
+                    </h3>
+
+                    <div class="skills-list">
+
+                        {% if job.skills_set %}
+
+                            {{ job.skills_set|linebreaks }}
+
+                        {% else %}
+
+                            <p class="text-muted mb-0">
+                                No specific skills listed.
+                            </p>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+
+                <!-- ADDITIONAL INFORMATION -->
+                <div class="details-card">
+
+                    <h3>
+                        <i class="bi bi-info-circle"></i>
+                        Additional Information
+                    </h3>
+
+                    <div class="info-row">
+                        <span>Job Category</span>
+                        <strong>{{ job.category.name|default:"General" }}</strong>
+                    </div>
+
+                    <div class="info-row">
+                        <span>Number of Openings</span>
+                        <strong>{{ job.number_of_openings|default:"Not specified" }}</strong>
+                    </div>
+
+                    <div class="info-row">
+                        <span>Salary</span>
+                        <strong>
+                            {% if job.salary %}
+                                {{ job.salary|floatformat:0 }} BDT
+                            {% else %}
+                                Negotiable
+                            {% endif %}
+                        </strong>
+                    </div>
+
+                    <div class="info-row">
+                        <span>Application Deadline</span>
+                        <strong>
+                            {% if job.deadline %}
+                                {{ job.deadline|date:"d M Y" }}
+                            {% else %}
+                                Not specified
+                            {% endif %}
+                        </strong>
+                    </div>
+
+                    <div class="info-row">
+                        <span>Posted Date</span>
+                        <strong>{{ job.created_at|date:"d M Y" }}</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- SIDEBAR -->
+            <div class="col-lg-4">
+
+
+                <!-- COMPANY INFORMATION -->
+                <div class="details-card company-card mb-4">
+
+                    <h3>Company Information</h3>
+
+                    <div class="company-sidebar-logo">
+
+                        {% if job.posted_by.logo %}
+
+                            <img src="{{ job.posted_by.logo.url }}" alt="Company Logo">
+
+                        {% else %}
+
+                            <i class="bi bi-building"></i>
+
+                        {% endif %}
+
+                    </div>
+
+                    <h5>
+                        {{ job.posted_by.company_name|default:"Company not available" }}
+                    </h5>
+
+                    <p class="text-muted mb-0">
+                        <i class="bi bi-geo-alt text-success me-1"></i>
+                        {{ job.posted_by.address|default:"Location not provided" }}
+                    </p>
+
+                </div>
+
+
+                <!-- APPLY SIDEBAR -->
+                <div class="details-card apply-sidebar">
+
+                    <h4>
+                        Interested in this job?
+                    </h4>
+
+                    <p>
+                        Take the next step in your career.
+                        Submit your application today.
+                    </p>
+
+
+                    {% if request.user.is_authenticated and request.user.user_type == 'Seeker' %}
+
+                        {% if already_applied %}
+
+                            <button class="btn btn-secondary w-100" disabled>
+                                <i class="bi bi-check-circle me-2"></i>
+                                Already Applied
+                            </button>
+
+                        {% elif job.deadline and job.deadline < today %}
+
+                            <button class="btn btn-secondary w-100" disabled>
+                                Application Closed
+                            </button>
+
+                        {% else %}
+
+                            <a href="{% url 'apply_job_view' job.id %}"
+                               class="btn btn-success w-100">
+
+                                Apply for This Job
+                                <i class="bi bi-arrow-right ms-2"></i>
+
+                            </a>
+
+                        {% endif %}
+
+                    {% elif not request.user.is_authenticated %}
+
+                        <a href="{% url 'login_view' %}"
+                           class="btn btn-success w-100">
+
+                            Login to Apply
+
+                        </a>
+
+                    {% else %}
+
+                        <a href="{% url 'browse_job_view' %}"
+                           class="btn btn-outline-success w-100">
+
+                            Browse Jobs
+
+                        </a>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock content %}

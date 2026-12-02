@@ -1,0 +1,252 @@
+
+/* =========================================
+   USER THEME SYSTEM
+   SEEKER + RECRUITER
+========================================= */
+
+
+/* =========================================
+   THEME TOGGLE BUTTON
+========================================= */
+
+.user-theme-toggle {
+    width: 42px;
+    height: 42px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+
+    background: #f8fafc;
+    color: #334155;
+
+    font-size: 18px;
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+}
+
+.user-theme-toggle:hover {
+    background: #e2e8f0;
+    transform: translateY(-2px);
+}
+
+
+/* =========================================
+   DARK MODE TOGGLE BUTTON
+========================================= */
+
+html[data-user-theme="dark"] .user-theme-toggle {
+    background: #263449;
+    color: #facc15;
+    border-color: #475569;
+}
+
+html[data-user-theme="dark"] .user-theme-toggle:hover {
+    background: #334155;
+}
+
+
+/* =========================================
+   USER DARK THEME VARIABLES
+========================================= */
+
+html[data-user-theme="dark"] {
+    color-scheme: dark;
+
+    --user-bg: #111827;
+    --user-surface: #1e293b;
+    --user-surface-secondary: #263449;
+
+    --user-text: #f1f5f9;
+    --user-muted: #cbd5e1;
+
+    --user-border: #475569;
+
+    --user-primary: #60a5fa;
+}
+
+
+/* =========================================
+   BODY
+========================================= */
+
+html[data-user-theme="dark"] body {
+    background-color: var(--user-bg);
+    color: var(--user-text);
+}
+
+
+/* =========================================
+   COMMON CONTAINERS
+========================================= */
+
+html[data-user-theme="dark"] .card,
+html[data-user-theme="dark"] .modal-content,
+html[data-user-theme="dark"] .dropdown-menu,
+html[data-user-theme="dark"] .list-group-item {
+    background-color: var(--user-surface);
+    color: var(--user-text);
+    border-color: var(--user-border);
+}
+
+
+/* =========================================
+   TEXT
+========================================= */
+
+html[data-user-theme="dark"] h1,
+html[data-user-theme="dark"] h2,
+html[data-user-theme="dark"] h3,
+html[data-user-theme="dark"] h4,
+html[data-user-theme="dark"] h5,
+html[data-user-theme="dark"] h6,
+html[data-user-theme="dark"] p,
+html[data-user-theme="dark"] label {
+    color: var(--user-text);
+}
+
+
+/* =========================================
+   TABLE
+========================================= */
+
+html[data-user-theme="dark"] .table {
+    --bs-table-bg: var(--user-surface);
+    --bs-table-color: var(--user-text);
+    --bs-table-border-color: var(--user-border);
+    --bs-table-striped-bg: var(--user-surface-secondary);
+    --bs-table-striped-color: var(--user-text);
+    --bs-table-hover-bg: #334155;
+    --bs-table-hover-color: #ffffff;
+}
+
+
+/* =========================================
+   FORM CONTROLS
+========================================= */
+
+html[data-user-theme="dark"] .form-control,
+html[data-user-theme="dark"] .form-select {
+    background-color: var(--user-surface-secondary);
+    color: var(--user-text);
+    border-color: var(--user-border);
+}
+
+html[data-user-theme="dark"] .form-control::placeholder {
+    color: #94a3b8;
+}
+
+html[data-user-theme="dark"] .form-control:focus,
+html[data-user-theme="dark"] .form-select:focus {
+    background-color: var(--user-surface-secondary);
+    color: var(--user-text);
+    border-color: var(--user-primary);
+    box-shadow: 0 0 0 0.2rem rgba(96, 165, 250, 0.15);
+}
+
+
+/* =========================================
+   DROPDOWN
+========================================= */
+
+html[data-user-theme="dark"] .dropdown-item {
+    color: var(--user-text);
+}
+
+html[data-user-theme="dark"] .dropdown-item:hover {
+    background-color: var(--user-surface-secondary);
+    color: #ffffff;
+}
+
+
+/* =========================================
+   LINKS
+========================================= */
+
+html[data-user-theme="dark"] a:not(.btn) {
+    color: var(--user-primary);
+}
+
+
+/* =========================================
+   BORDERS
+========================================= */
+
+html[data-user-theme="dark"] .border,
+html[data-user-theme="dark"] hr {
+    border-color: var(--user-border) !important;
+}
+
+
+/* =========================================
+   TEXT MUTED
+========================================= */
+
+html[data-user-theme="dark"] .text-muted {
+    color: var(--user-muted) !important;
+}
+
+
+/* =========================================
+   ALERTS
+========================================= */
+
+html[data-user-theme="dark"] .alert {
+    color: var(--user-text);
+}
+
+
+/* =========================================
+   NAVBAR
+========================================= */
+
+html[data-user-theme="dark"] .navbar {
+    background-color: var(--user-surface) !important;
+    border-color: var(--user-border);
+}
+
+html[data-user-theme="dark"] .navbar .nav-link {
+    color: var(--user-text);
+}
+
+
+/* =========================================
+   TRANSITIONS
+========================================= */
+
+html[data-user-theme="dark"] body,
+html[data-user-theme="dark"] .card,
+html[data-user-theme="dark"] .modal-content,
+html[data-user-theme="dark"] .dropdown-menu,
+html[data-user-theme="dark"] .table {
+    transition: background-color 0.25s ease,
+                color 0.25s ease,
+                border-color 0.25s ease;
+}
+
+.user-theme-toggle {
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px;
+
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+
+    visibility: visible !important;
+    opacity: 1 !important;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+
+    background: #f8fafc;
+    color: #334155;
+
+    font-size: 18px;
+    cursor: pointer;
+    z-index: 1000;
+}

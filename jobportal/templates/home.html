@@ -1,0 +1,508 @@
+{% extends 'master/base.html' %}
+{% load static %}
+
+{% block title %}
+NextGen Jobs | Find Your Dream Job
+{% endblock %}
+
+{% block content %}
+
+<!-- ================= HERO SECTION ================= -->
+
+<section class="home-hero">
+    <div class="hero-shape hero-shape-one"></div>
+    <div class="hero-shape hero-shape-two"></div>
+
+    <div class="container">
+        <div class="row align-items-center">
+
+            <div class="col-lg-7 hero-content">
+
+                <span class="hero-badge">
+                    <i class="bi bi-stars"></i>
+                    Your Career Starts Here
+                </span>
+
+                <h1 class="hero-title mt-4">
+                    Find Your
+                    <span>Dream Job</span>
+                    Build Your Future.
+                </h1>
+
+                <p class="hero-description mt-3">
+                    Discover thousands of opportunities, connect with
+                    leading companies, and take the next step in your career.
+                </p>
+
+                <!-- Search Form -->
+                <form action="{% url 'browse_job_view' %}" method="GET" class="hero-search-form mt-4">
+
+                    <div class="search-input-group">
+
+                        <i class="bi bi-search search-icon"></i>
+
+                        <input type="text" name="q" class="form-control" placeholder="Job title, keywords or company..."
+                            aria-label="Search jobs" value="{{ request.GET.q|default:'' }}">
+
+                        <button type="submit" class="search-btn">
+                            Search Jobs
+                            <i class="bi bi-arrow-right ms-1"></i>
+                        </button>
+
+                    </div>
+                </form>
+
+                <div class="hero-meta mt-4">
+
+                    <span>
+                        <i class="bi bi-check-circle-fill"></i>
+                        Easy Job Search
+                    </span>
+
+                    <span>
+                        <i class="bi bi-check-circle-fill"></i>
+                        Trusted Opportunities
+                    </span>
+
+                </div>
+
+            </div>
+
+            <!-- Hero Illustration -->
+            <div class="col-lg-5 d-none d-lg-block">
+
+                <div class="hero-visual">
+
+                    <div class="hero-main-card floating-card">
+
+                        <div class="hero-card-top">
+
+                            <div class="hero-card-icon">
+                                <i class="bi bi-briefcase-fill"></i>
+                            </div>
+
+                            <span class="hero-card-status">
+                                <i class="bi bi-circle-fill"></i>
+                                Career Opportunities
+                            </span>
+
+                        </div>
+
+                        <h5 class="mt-4 fw-bold">
+                            Your next opportunity
+                            is waiting.
+                        </h5>
+
+                        <p class="text-muted small">
+                            Find a role that matches your skills and goals.
+                        </p>
+
+                        <div class="hero-progress-label">
+                            <span>Career Growth</span>
+                            <strong>100%</strong>
+                        </div>
+
+                        <div class="progress hero-progress">
+                            <div class="progress-bar" style="width: 100%"></div>
+                        </div>
+
+                        <div class="hero-card-footer">
+
+                            <span>
+                                <i class="bi bi-shield-check"></i>
+                                Start your journey
+                            </span>
+
+                            <i class="bi bi-arrow-up-right-circle-fill"></i>
+
+                        </div>
+
+                    </div>
+
+                    <div class="floating-stat floating-stat-one">
+
+                        <i class="bi bi-people-fill"></i>
+
+                        <div>
+                            <strong>Great Talent</strong>
+                            <small>Meet employers</small>
+                        </div>
+
+                    </div>
+
+                    <div class="floating-stat floating-stat-two">
+
+                        <i class="bi bi-graph-up-arrow"></i>
+
+                        <div>
+                            <strong>Grow Your Career</strong>
+                            <small>Explore opportunities</small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ================= STATISTICS ================= -->
+
+<section class="stats-section">
+    <div class="container">
+
+        <div class="stats-wrapper">
+
+            <div class="row g-4 text-center">
+
+                <!-- Total Jobs -->
+                <div class="col-6 col-lg-4">
+
+                    <div class="stat-item">
+
+                        <div class="stat-icon">
+                            <i class="bi bi-briefcase"></i>
+                        </div>
+
+                        <h3>
+                            <span class="counter" data-target="{{ total_jobs|default:0 }}">0</span>+
+                        </h3>
+
+                        <p>Available Jobs</p>
+
+                    </div>
+
+                </div>
+
+                <!-- Total Categories -->
+                <div class="col-6 col-lg-4">
+
+                    <div class="stat-item">
+
+                        <div class="stat-icon">
+                            <i class="bi bi-grid"></i>
+                        </div>
+
+                        <h3>
+                            <span class="counter" data-target="{{ total_categories|default:0 }}">0</span>+
+                        </h3>
+
+                        <p>Job Categories</p>
+
+                    </div>
+
+                </div>
+
+                <!-- Total Users -->
+                <div class="col-12 col-lg-4">
+
+                    <div class="stat-item">
+
+                        <div class="stat-icon">
+                            <i class="bi bi-people"></i>
+                        </div>
+
+                        <h3>
+                            <span class="counter" data-target="{{ total_users|default:0 }}">0</span>+
+                        </h3>
+
+                        <p>Registered Members</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ================= POPULAR CATEGORIES ================= -->
+
+<section class="section-padding reveal-section">
+    <div class="container">
+
+        <div class="section-header">
+
+            <div>
+
+                <span class="section-label">
+                    EXPLORE OPPORTUNITIES
+                </span>
+
+                <h2 class="section-title mt-2">
+                    Popular Job Categories
+                </h2>
+
+                <p class="section-subtitle">
+                    Explore opportunities across different industries.
+                </p>
+
+            </div>
+
+            <a href="{% url 'browse_job_view' %}" class="view-all-link">
+                Explore Jobs
+                <i class="bi bi-arrow-right"></i>
+            </a>
+
+        </div>
+
+        <div class="row g-4 mt-2">
+
+            {% for category in category_data %}
+
+            <div class="col-6 col-md-4 col-lg-3">
+
+                <a href="{% url 'browse_job_view' %}?category={{ category.id }}" class="category-card">
+
+                    <div class="category-icon">
+                        <i class="bi bi-grid-1x2"></i>
+                    </div>
+
+                    <h6>{{ category.name }}</h6>
+
+                    <span>
+                        Explore opportunities
+                        <i class="bi bi-arrow-up-right"></i>
+                    </span>
+
+                </a>
+
+            </div>
+
+            {% empty %}
+
+            <div class="col-12">
+
+                <div class="empty-state">
+
+                    <i class="bi bi-grid"></i>
+
+                    <h5>No categories available</h5>
+
+                    <p>Job categories will appear here soon.</p>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ================= LATEST JOBS ================= -->
+
+<section class="latest-jobs-section section-padding reveal-section">
+    <div class="container">
+
+        <div class="section-header">
+
+            <div>
+
+                <span class="section-label">
+                    FRESH OPPORTUNITIES
+                </span>
+
+                <h2 class="section-title mt-2">
+                    Latest Job Openings
+                </h2>
+
+                <p class="section-subtitle">
+                    Discover the latest opportunities from employers.
+                </p>
+
+            </div>
+
+            <a href="{% url 'browse_job_view' %}" class="view-all-link">
+                View All Jobs
+                <i class="bi bi-arrow-right"></i>
+            </a>
+
+        </div>
+
+        <div class="row g-4 mt-2">
+
+            {% for job in latest_jobs %}
+
+            <div class="col-lg-6">
+
+                <div class="job-card">
+
+                    <div class="job-card-top">
+
+                        <div class="company-icon">
+                            <i class="bi bi-building"></i>
+                        </div>
+
+                        <div class="job-info">
+
+                            <h5>{{ job.title }}</h5>
+
+                            <p>
+                                {{ job.posted_by.company_name|default:"Company" }}
+                            </p>
+
+                        </div>
+
+                        <span class="job-type-badge">
+                            Open
+                        </span>
+
+                    </div>
+
+                    <div class="job-details">
+
+                        <span>
+                            <i class="bi bi-grid"></i>
+                            {{ job.category.name|default:"General" }}
+                        </span>
+
+                        <span>
+                            <i class="bi bi-cash-stack"></i>
+
+                            {% if job.salary %}
+                            {{ job.salary|floatformat:0 }} BDT
+                            {% else %}
+                            Negotiable
+                            {% endif %}
+                        </span>
+
+                        <span>
+                            <i class="bi bi-people"></i>
+                            {{ job.number_of_openings|default:0 }} Openings
+                        </span>
+
+                    </div>
+
+                    <div class="job-card-bottom">
+
+                        <span class="job-deadline">
+
+                            <i class="bi bi-calendar3"></i>
+
+                            {% if job.deadline %}
+                            Deadline: {{ job.deadline|date:"d M Y" }}
+                            {% else %}
+                            Deadline not specified
+                            {% endif %}
+
+                        </span>
+
+                        <a href="{% url 'job_details_view' job.id %}" class="job-view-btn">
+
+                            View Details
+                            <i class="bi bi-arrow-right"></i>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% empty %}
+
+            <div class="col-12">
+
+                <div class="empty-state">
+
+                    <i class="bi bi-briefcase"></i>
+
+                    <h5>No jobs posted yet</h5>
+
+                    <p>New job opportunities will appear here.</p>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        <div class="text-center mt-5">
+
+            <a href="{% url 'browse_job_view' %}" class="btn btn-primary-custom btn-lg">
+
+                Explore All Jobs
+                <i class="bi bi-arrow-right ms-2"></i>
+
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ================= CTA SECTION ================= -->
+
+<section class="cta-section reveal-section">
+    <div class="container">
+
+        <div class="cta-wrapper">
+
+            <div class="row align-items-center">
+
+                <div class="col-lg-8">
+
+                    <span class="cta-label">
+                        YOUR FUTURE STARTS TODAY
+                    </span>
+
+                    <h2>
+                        Ready to Take the Next
+                        Step in Your Career?
+                    </h2>
+
+                    <p>
+                        Create your account and discover opportunities
+                        that match your ambitions.
+                    </p>
+
+                </div>
+
+                <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+
+                    {% if request.user.is_authenticated %}
+
+                    <a href="{% url 'dashboard_view' %}" class="btn cta-btn">
+
+                        Go to Dashboard
+                        <i class="bi bi-arrow-right ms-2"></i>
+
+                    </a>
+
+                    {% else %}
+
+                    <a href="{% url 'register_view' %}" class="btn cta-btn">
+
+                        Get Started Now
+                        <i class="bi bi-arrow-right ms-2"></i>
+
+                    </a>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

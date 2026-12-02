@@ -1,0 +1,102 @@
+
+{% extends 'master/base.html' %}
+{% load crispy_forms_tags %}
+{% load static %}
+
+{% block title %}
+{{ title }} | NextGen Jobs
+{% endblock title %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/update-profile.css' %}">
+{% endblock extra_css %}
+
+{% block content %}
+
+<section class="profile-update-section">
+    <div class="container">
+
+        <div class="profile-update-heading">
+            <span class="profile-update-label">
+                <i class="bi bi-person-gear me-2"></i> ACCOUNT SETTINGS
+            </span>
+
+            <h2>{{ form_title }}</h2>
+
+            <p>
+                Keep your profile information updated and make your account stand out.
+            </p>
+        </div>
+
+        <div class="profile-update-card">
+
+            <div class="profile-update-card-header">
+                <div class="header-icon">
+                    <i class="bi bi-pencil-square"></i>
+                </div>
+
+                <div>
+                    <h4>Profile Information</h4>
+                    <p>Update your information below.</p>
+                </div>
+            </div>
+
+            <div class="profile-update-card-body">
+
+                <form method="POST"
+                      enctype="multipart/form-data"
+                      id="profileUpdateForm">
+
+                    {% csrf_token %}
+
+                    <!-- Image Preview -->
+                    <div class="image-preview-section">
+                        <div class="image-preview" id="imagePreview">
+                            <i class="bi bi-person-circle" id="previewPlaceholder"></i>
+                            <img id="previewImage" src="" alt="Image Preview" hidden>
+                        </div>
+
+                        <div class="image-preview-info">
+                            <h6>Profile Image / Company Logo</h6>
+                            <p>
+                                Select an image to see a preview before saving.
+                            </p>
+                            <span class="image-preview-hint">
+                                <i class="bi bi-info-circle me-1"></i>
+                                JPG, JPEG, PNG or WEBP
+                            </span>
+                        </div>
+                    </div>
+
+                    {{ form_data|crispy }}
+
+                    <div class="profile-form-actions">
+                        <a href="{% url 'profile_view' %}" class="btn-cancel">
+                            <i class="bi bi-arrow-left me-2"></i>
+                            Cancel
+                        </a>
+
+                        <button type="submit" class="btn-save">
+                            <i class="bi bi-check-circle me-2"></i>
+                            {{ form_btn }}
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+
+        <div class="profile-update-note">
+            <i class="bi bi-shield-check"></i>
+            <span>Your profile information is securely managed by NextGen Jobs.</span>
+        </div>
+
+    </div>
+</section>
+
+{% endblock content %}
+
+{% block extra_js %}
+<script src="{% static 'js/update-profile.js' %}"></script>
+{% endblock extra_js %}

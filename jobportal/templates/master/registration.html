@@ -1,0 +1,231 @@
+
+{% extends 'master/base.html' %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load socialaccount %}
+
+{% block title %}
+Create Account | NextGen Jobs
+{% endblock title %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/register.css' %}">
+{% endblock extra_css %}
+
+{% block content %}
+
+<section class="register-section">
+
+    <div class="container">
+
+        <div class="register-wrapper">
+
+            <!-- PAGE HEADER -->
+            <div class="register-header">
+
+                <div class="register-logo-icon">
+                    <i class="bi bi-briefcase-fill"></i>
+                </div>
+
+                <h2>Create Your Account</h2>
+
+                <p id="register-subtitle">
+                    Join NextGen Jobs and take the next step in your career.
+                </p>
+
+            </div>
+
+            <!-- STEP 1: ACCOUNT TYPE SELECTION -->
+            <div class="account-selection" id="account-selection">
+
+                <div class="selection-heading">
+                    <h4>Choose Your Account Type</h4>
+                    <p>Select the option that best describes you.</p>
+                </div>
+
+                <div class="row g-4">
+
+                    <!-- JOB SEEKER -->
+                    <div class="col-md-6">
+
+                        <label class="account-card" id="seeker-card">
+
+                            <input
+                                type="radio"
+                                name="account_choice"
+                                value="Seeker"
+                            >
+
+                            <div class="account-icon seeker-icon">
+                                <i class="bi bi-person-workspace"></i>
+                            </div>
+
+                            <div class="account-card-content">
+                                <h5>Job Seeker</h5>
+                                <p>
+                                    Find your dream job, explore career
+                                    opportunities and grow professionally.
+                                </p>
+                            </div>
+
+                            <div class="account-card-footer">
+                                <span>Continue as Job Seeker</span>
+                                <i class="bi bi-arrow-right-circle-fill"></i>
+                            </div>
+
+                        </label>
+
+                    </div>
+
+                    <!-- RECRUITER -->
+                    <div class="col-md-6">
+
+                        <label class="account-card" id="recruiter-card">
+
+                            <input
+                                type="radio"
+                                name="account_choice"
+                                value="Recruiter"
+                            >
+
+                            <div class="account-icon recruiter-icon">
+                                <i class="bi bi-building"></i>
+                            </div>
+
+                            <div class="account-card-content">
+                                <h5>Recruiter</h5>
+                                <p>
+                                    Discover talented candidates and find
+                                    the right people for your organization.
+                                </p>
+                            </div>
+
+                            <div class="account-card-footer">
+                                <span>Continue as Recruiter</span>
+                                <i class="bi bi-arrow-right-circle-fill"></i>
+                            </div>
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+                <!-- GOOGLE SIGN UP -->
+                <div class="register-google-section">
+
+                    <div class="register-divider">
+                        <span>OR SIGN UP WITH</span>
+                    </div>
+
+                    <a
+                        href="{% provider_login_url 'google' %}"
+                        class="register-google-btn"
+                    >
+
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="21"
+                            height="21"
+                            viewBox="0 0 48 48"
+                        >
+                            <path fill="#EA4335"
+                                d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                            <path fill="#4285F4"
+                                d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.76 7.18l7.73 6C44.42 37.99 46.98 31.84 46.98 24.55z"/>
+                            <path fill="#FBBC05"
+                                d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.52 2.56 10.78l7.97-6.19z"/>
+                            <path fill="#34A853"
+                                d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.15 1.45-4.9 2.3-8.18 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+                        </svg>
+
+                        <span>Continue with Google</span>
+
+                    </a>
+
+                    <p class="google-register-note">
+                        Quick, secure and easy registration.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- STEP 2: REGISTRATION FORM -->
+            <div class="registration-panel" id="registration-form">
+
+                <button
+                    type="button"
+                    class="back-button"
+                    id="back-button"
+                >
+                    <i class="bi bi-arrow-left"></i>
+                    <span>Change Account Type</span>
+                </button>
+
+                <div class="form-heading">
+
+                    <div class="form-heading-icon">
+                        <i class="bi bi-person-plus-fill"></i>
+                    </div>
+
+                    <div>
+                        <h4>Complete Your Registration</h4>
+
+                        <p id="selected-account-text">
+                            Fill in your information to create an account.
+                        </p>
+                    </div>
+
+                </div>
+
+                <form method="post" class="professional-form">
+
+                    {% csrf_token %}
+
+                    {{ form_data|crispy }}
+
+                    <div class="form-submit-area">
+
+                        <button
+                            type="submit"
+                            class="register-submit"
+                        >
+                            <span>Create My Account</span>
+                            <i class="bi bi-arrow-right"></i>
+                        </button>
+
+                        <p class="form-security-note">
+                            <i class="bi bi-shield-check"></i>
+                            Your information is protected and secure.
+                        </p>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+            <!-- LOGIN LINK -->
+            <div class="register-footer">
+
+                <span>Already have an account?</span>
+
+                <a href="{% url 'login_view' %}">
+                    Sign In
+                    <i class="bi bi-arrow-up-right"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock content %}
+
+{% block extra_js %}
+<script src="{% static 'js/register.js' %}"></script>
+{% endblock extra_js %}

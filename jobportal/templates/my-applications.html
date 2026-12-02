@@ -1,0 +1,375 @@
+
+{% extends 'master/base.html' %}
+
+{% block title %}
+My Applications | NextGen Jobs
+{% endblock title %}
+
+{% block content %}
+
+<style>
+    .application-card {
+        transition: all 0.3s ease;
+    }
+
+    .application-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08) !important;
+    }
+
+    .status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 14px;
+        border-radius: 50px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .status-pending {
+        background: #fff7e6;
+        color: #b7791f;
+    }
+
+    .status-reviewed {
+        background: #e8f1ff;
+        color: #2563eb;
+    }
+
+    .status-shortlisted {
+        background: #e9f9f0;
+        color: #15803d;
+    }
+
+    .status-rejected {
+        background: #feecec;
+        color: #dc2626;
+    }
+
+    .status-hired {
+        background: #e0f7f0;
+        color: #047857;
+    }
+
+    .company-logo {
+        width: 58px;
+        height: 58px;
+        object-fit: contain;
+    }
+
+    .application-info {
+        color: #64748b;
+        font-size: 14px;
+    }
+
+    .stat-icon {
+        width: 55px;
+        height: 55px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 15px;
+        background: #e9f9f0;
+        color: #16a36a;
+        font-size: 25px;
+    }
+</style>
+
+<div class="container py-5">
+
+    <!-- Page Header -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2 class="fw-bold mb-2">My Applications</h2>
+            <p class="text-muted mb-0">
+                Track and manage your submitted job applications.
+            </p>
+        </div>
+
+        <a href="{% url 'browse_job_view' %}"
+           class="btn btn-success rounded-pill px-4 mt-3 mt-md-0">
+
+            <i class="bi bi-search me-2"></i>
+            Browse Jobs
+
+        </a>
+
+    </div>
+
+
+    <!-- Application Statistics -->
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-4">
+
+            <div class="card border-0 shadow-sm rounded-4">
+
+                <div class="card-body p-4">
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <div>
+                            <p class="text-muted mb-1">Total Applications</p>
+
+                            <h3 class="fw-bold mb-0">
+                                {{ application_list|length }}
+                            </h3>
+                        </div>
+
+                        <div class="stat-icon">
+                            <i class="bi bi-file-earmark-text"></i>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Application History -->
+    <div class="card border-0 shadow-sm rounded-4">
+
+        <div class="card-header bg-white border-0 p-4">
+
+            <h5 class="fw-bold mb-0">
+                <i class="bi bi-briefcase text-success me-2"></i>
+                Application History
+            </h5>
+
+        </div>
+
+
+        <div class="card-body p-4">
+
+            <div class="row g-4">
+
+                {% for application in application_list %}
+
+                <div class="col-lg-6">
+
+                    <div class="card application-card border rounded-4 h-100">
+
+                        <div class="card-body p-4">
+
+                            <!-- Company Information -->
+                            <div class="d-flex align-items-center mb-3">
+
+                                {% if application.applied_job.posted_by.logo %}
+
+                                <img
+                                    src="{{ application.applied_job.posted_by.logo.url }}"
+                                    alt="Company Logo"
+                                    class="company-logo rounded-3 border me-3"
+                                >
+
+                                {% else %}
+
+                                <div class="bg-light rounded-3 me-3 d-flex align-items-center justify-content-center"
+                                     style="width:58px;height:58px;">
+
+                                    <i class="bi bi-building fs-3 text-success"></i>
+
+                                </div>
+
+                                {% endif %}
+
+
+                                <div>
+
+                                    <h5 class="fw-bold mb-1">
+                                        {{ application.applied_job.title|default:"Job Title Not Available" }}
+                                    </h5>
+
+                                    <p class="text-muted mb-0">
+                                        {{ application.applied_job.posted_by.company_name|default:"Company Not Available" }}
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <hr>
+
+
+                            <!-- Job Category -->
+                            <p class="mb-3 application-info">
+
+                                <i class="bi bi-grid text-success me-2"></i>
+
+                                <strong class="text-dark">Category:</strong>
+
+                                {{ application.applied_job.category.name|default:"Not specified" }}
+
+                            </p>
+
+
+                            <!-- Applied Date -->
+                            <p class="mb-3 application-info">
+
+                                <i class="bi bi-calendar-check text-success me-2"></i>
+
+                                <strong class="text-dark">Applied On:</strong>
+
+                                {{ application.applied_at|date:"d M Y"|default:"Not available" }}
+
+                            </p>
+
+
+                            <!-- Deadline -->
+                            <p class="mb-3 application-info">
+
+                                <i class="bi bi-calendar-event text-success me-2"></i>
+
+                                <strong class="text-dark">Deadline:</strong>
+
+                                {{ application.applied_job.deadline|date:"d M Y"|default:"Not specified" }}
+
+                            </p>
+
+
+                            <hr>
+
+
+                            <!-- Application Status -->
+                            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+
+                                <strong class="small">
+
+                                    <i class="bi bi-clipboard-check text-success me-2"></i>
+
+                                    Application Status
+
+                                </strong>
+
+
+                                {% if application.status == 'Pending' %}
+
+                                <span class="status-badge status-pending">
+                                    <i class="bi bi-clock"></i>
+                                    Pending
+                                </span>
+
+                                {% elif application.status == 'Reviewed' %}
+
+                                <span class="status-badge status-reviewed">
+                                    <i class="bi bi-eye"></i>
+                                    Reviewed
+                                </span>
+
+                                {% elif application.status == 'Shortlisted' %}
+
+                                <span class="status-badge status-shortlisted">
+                                    <i class="bi bi-star-fill"></i>
+                                    Shortlisted
+                                </span>
+
+                                {% elif application.status == 'Rejected' %}
+
+                                <span class="status-badge status-rejected">
+                                    <i class="bi bi-x-circle-fill"></i>
+                                    Rejected
+                                </span>
+
+                                {% elif application.status == 'Hired' %}
+
+                                <span class="status-badge status-hired">
+                                    <i class="bi bi-check-circle-fill"></i>
+                                    Hired
+                                </span>
+
+                                {% else %}
+
+                                <span class="status-badge status-pending">
+                                    {{ application.get_status_display }}
+                                </span>
+
+                                {% endif %}
+
+                            </div>
+
+
+                            <!-- Application Actions -->
+                            <div class="d-flex flex-wrap gap-2">
+
+                                <a href="{% url 'job_details_view' application.applied_job.id %}"
+                                   class="btn btn-outline-success rounded-pill btn-sm px-3">
+
+                                    <i class="bi bi-eye me-1"></i>
+                                    View Job
+
+                                </a>
+
+
+                                {% if application.resume %}
+
+                                <a href="{{ application.resume.url }}"
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   class="btn btn-success rounded-pill btn-sm px-3">
+
+                                    <i class="bi bi-file-earmark-pdf me-1"></i>
+                                    View Resume
+
+                                </a>
+
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                {% empty %}
+
+                <!-- Empty State -->
+                <div class="col-12">
+
+                    <div class="text-center py-5">
+
+                        <i class="bi bi-folder2-open text-success"
+                           style="font-size:65px;"></i>
+
+                        <h4 class="fw-bold mt-3">
+                            No Applications Yet
+                        </h4>
+
+                        <p class="text-muted">
+                            You haven't applied for any jobs yet.
+                            Explore available opportunities and apply today.
+                        </p>
+
+                        <a href="{% url 'browse_job_view' %}"
+                           class="btn btn-success rounded-pill px-4 mt-2">
+
+                            <i class="bi bi-search me-2"></i>
+                            Explore Jobs
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock content %}

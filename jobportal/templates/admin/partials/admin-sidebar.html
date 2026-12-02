@@ -1,0 +1,101 @@
+
+<!-- =========================================
+     REUSABLE ADMIN SIDEBAR
+========================================= -->
+
+<aside class="admin-sidebar" id="adminSidebar">
+
+    <div class="sidebar-brand">
+        <a href="{% url 'home_view' %}">
+            <span class="sidebar-brand-icon">
+                <i class="bi bi-briefcase-fill"></i>
+            </span>
+
+            <span>
+                NextGen<span class="brand-highlight">Jobs</span>
+                <small>ADMIN PANEL</small>
+            </span>
+        </a>
+    </div>
+
+    <div class="sidebar-menu">
+
+        <p class="sidebar-label">MAIN MENU</p>
+
+        <!-- Dashboard -->
+        <a href="{% url 'admin_dashboard_view' %}"
+           class="sidebar-link {% if request.resolver_match.url_name == 'admin_dashboard_view' %}active{% endif %}">
+            <i class="bi bi-grid-1x2-fill"></i>
+            <span>Dashboard</span>
+        </a>
+
+        <p class="sidebar-label">MANAGEMENT</p>
+
+        <!-- User Management -->
+        <a href="{% url 'user_management_view' %}"
+           class="sidebar-link {% if request.resolver_match.url_name == 'user_management_view' or request.resolver_match.url_name == 'user_detail_view' %}active{% endif %}">
+            <i class="bi bi-people"></i>
+            <span>User Management</span>
+        </a>
+
+        <!-- Job Management -->
+        <a href="{% url 'admin_job_management_view' %}"
+           class="sidebar-link {% if request.resolver_match.url_name == 'admin_job_management_view' %}active{% endif %}">
+            <i class="bi bi-briefcase-fill"></i>
+            <span>Job Management</span>
+        </a>
+
+        <!-- Applications -->
+        <a href="{% url 'admin_application_management_view' %}"
+           class="sidebar-link {% if request.resolver_match.url_name == 'admin_application_management_view' %}active{% endif %}">
+            <i class="bi bi-file-earmark-text-fill"></i>
+            <span>Applications</span>
+        </a>
+
+        <!-- Category Management -->
+        <a href="{% url 'category_management_view' %}"
+           class="sidebar-link {% if request.resolver_match.url_name == 'category_management_view' %}active{% endif %}">
+            <i class="bi bi-grid"></i>
+            <span>Categories</span>
+        </a>
+
+        <p class="sidebar-label">WEBSITE</p>
+
+        <!-- Visit Website -->
+        <a href="{% url 'home_view' %}" class="sidebar-link">
+            <i class="bi bi-house-fill"></i>
+            <span>Visit Website</span>
+        </a>
+
+    </div>
+
+    <div class="sidebar-bottom">
+
+        <div class="sidebar-admin-info">
+
+            <div class="admin-avatar">
+                <i class="bi bi-person-fill"></i>
+            </div>
+
+            <div class="admin-details">
+                <strong>
+                    {{ request.user.display_name|default:request.user.username }}
+                </strong>
+                <small>Administrator</small>
+            </div>
+
+        </div>
+
+        <!-- Logout -->
+        <form method="POST" action="{% url 'logout_view' %}">
+            {% csrf_token %}
+
+            <button type="submit" class="sidebar-logout">
+                <i class="bi bi-box-arrow-right"></i>
+                Logout
+            </button>
+        </form>
+
+    </div>
+
+</aside>

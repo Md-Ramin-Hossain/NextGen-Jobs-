@@ -1,0 +1,376 @@
+{% load static %}
+
+{% if request.user.is_authenticated and request.user.is_staff or request.user.is_superuser %}
+
+<!-- =========================================
+     ADMIN NAVBAR
+========================================= -->
+
+<nav class="navbar admin-navbar sticky-top">
+
+  <div class="container-fluid px-4">
+
+    <!-- BRAND -->
+    <a class="navbar-brand admin-navbar-brand" href="{% url 'admin_dashboard_view' %}">
+
+      <span class="admin-brand-icon">
+        <i class="bi bi-briefcase-fill"></i>
+      </span>
+
+      <span>
+        NextGen<span class="admin-brand-highlight">Jobs</span>
+      </span>
+
+    </a>
+
+    <!-- MOBILE TOGGLE -->
+    <button class="navbar-toggler admin-navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
+      data-bs-target="#adminNavbarContent" aria-controls="adminNavbarContent" aria-expanded="false"
+      aria-label="Toggle navigation">
+
+      <i class="bi bi-list"></i>
+
+    </button>
+
+    <!-- NAVBAR CONTENT -->
+    <div class="collapse navbar-collapse" id="adminNavbarContent">
+
+      <!-- GLOBAL SEARCH -->
+      <div class="admin-global-search mx-auto">
+
+        <i class="bi bi-search"></i>
+
+        <input type="search" id="adminGlobalSearch" class="form-control" placeholder="Search users, jobs, categories..."
+          autocomplete="off" aria-label="Search admin panel">
+
+        <span class="search-shortcut">Search</span>
+
+      </div>
+
+      <!-- RIGHT ACTIONS -->
+      <div class="admin-navbar-actions d-flex align-items-center gap-3">
+
+        <!-- VISIT WEBSITE -->
+        <a href="{% url 'home_view' %}" class="admin-website-link" title="Visit Website">
+
+          <i class="bi bi-globe2"></i>
+
+          <span>Website</span>
+
+        </a>
+
+        <!-- THEME TOGGLE -->
+        <button type="button" class="admin-icon-btn" id="adminThemeToggle" title="Toggle Dark / Light Mode"
+          aria-label="Toggle theme">
+
+          <i class="bi bi-moon-stars-fill" id="adminThemeIcon"></i>
+
+        </button>
+
+        <!-- NOTIFICATIONS -->
+        <div class="dropdown">
+
+          <button type="button" class="admin-icon-btn position-relative" data-bs-toggle="dropdown" aria-expanded="false"
+            title="Notifications">
+
+            <i class="bi bi-bell"></i>
+
+          </button>
+
+          <div class="dropdown-menu dropdown-menu-end admin-notification-menu shadow">
+
+            <div class="admin-notification-header">
+              <strong>Notifications</strong>
+            </div>
+
+            <div class="admin-notification-empty">
+
+              <i class="bi bi-bell-slash"></i>
+
+              <p>No new notifications</p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- ADMIN PROFILE -->
+        <div class="dropdown">
+
+          <button class="admin-profile-dropdown dropdown-toggle" type="button" data-bs-toggle="dropdown"
+            aria-expanded="false">
+
+            <span class="admin-profile-avatar">
+              <i class="bi bi-person-fill"></i>
+            </span>
+
+            <span class="admin-profile-info">
+
+              <strong>
+                {{ request.user.display_name|default:request.user.username }}
+              </strong>
+
+              <small>Administrator</small>
+
+            </span>
+
+            <i class="bi bi-chevron-down admin-profile-arrow"></i>
+
+          </button>
+
+          <ul class="dropdown-menu dropdown-menu-end admin-profile-menu shadow border-0">
+
+            <li>
+              <h6 class="dropdown-header">
+                {{ request.user.email }}
+              </h6>
+            </li>
+
+            <li>
+              <a class="dropdown-item" href="{% url 'admin_dashboard_view' %}">
+
+                <i class="bi bi-speedometer2 me-2"></i>
+                Admin Dashboard
+
+              </a>
+            </li>
+
+            <li>
+              <a class="dropdown-item" href="{% url 'profile_view' %}">
+
+                <i class="bi bi-person me-2"></i>
+                My Profile
+
+              </a>
+            </li>
+
+            <li>
+              <hr class="dropdown-divider">
+            </li>
+
+            <li>
+
+              <form method="POST" action="{% url 'logout_view' %}">
+
+                {% csrf_token %}
+
+                <button type="submit" class="dropdown-item text-danger">
+
+                  <i class="bi bi-box-arrow-right me-2"></i>
+                  Logout
+
+                </button>
+
+              </form>
+
+            </li>
+
+          </ul>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</nav>
+
+
+{% else %}
+
+<!-- =========================================
+     NORMAL WEBSITE NAVBAR
+========================================= -->
+
+<nav class="navbar navbar-expand-lg navbar-light bg-white main-navbar sticky-top">
+
+  <div class="container">
+
+    <!-- BRAND -->
+    <a class="navbar-brand brand-logo" href="{% url 'home_view' %}">
+
+      <span class="brand-icon">
+        <i class="bi bi-briefcase-fill"></i>
+      </span>
+
+      <span>
+        NextGen<span class="brand-highlight">Jobs</span>
+      </span>
+
+    </a>
+
+    <!-- MOBILE TOGGLE -->
+    <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
+      data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+
+      <span class="navbar-toggler-icon"></span>
+
+    </button>
+
+    <!-- NAVIGATION -->
+    <div class="collapse navbar-collapse" id="mainNavbar">
+
+      <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'home_view' %}">
+            Home
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'browse_job_view' %}">
+            Browse Jobs
+          </a>
+        </li>
+
+        {% if request.user.is_authenticated %}
+
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'dashboard_view' %}">
+            Dashboard
+          </a>
+        </li>
+
+        {% if request.user.user_type == 'Recruiter' %}
+
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'post_job_view' %}">
+            Post a Job
+          </a>
+        </li>
+
+        {% elif request.user.user_type == 'Seeker' %}
+
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'my_application_view' %}">
+            My Applications
+          </a>
+        </li>
+
+        {% endif %}
+
+        {% endif %}
+
+      </ul>
+
+      <!-- RIGHT SIDE -->
+      {% if request.user.is_authenticated %}
+      {% if request.user.user_type == 'Seeker' or request.user.user_type == 'Recruiter' %}
+
+      <button type="button" class="user-theme-toggle" id="userThemeToggle" title="Switch to Dark Mode"
+        aria-label="Toggle theme">
+
+        <i class="bi bi-moon-stars-fill" id="userThemeIcon"></i>
+
+      </button>
+
+      {% endif %}
+      {% endif %}
+
+      {% if request.user.is_authenticated %}
+
+      <div class="dropdown">
+
+        <button class="btn user-dropdown dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+
+          <span class="user-avatar">
+
+            {% if request.user.user_type == 'Seeker' %}
+
+            {% if request.user.seeker_profile.profile_image %}
+            <img src="{{ request.user.seeker_profile.profile_image.url }}" alt="Profile Picture"
+              class="navbar-profile-image">
+            {% else %}
+            <i class="bi bi-person-fill"></i>
+            {% endif %}
+
+            {% elif request.user.user_type == 'Recruiter' %}
+
+            {% if request.user.recruiter_profile.logo %}
+            <img src="{{ request.user.recruiter_profile.logo.url }}" alt="Company Logo"
+              class="navbar-profile-image navbar-company-logo">
+            {% else %}
+            <i class="bi bi-building"></i>
+            {% endif %}
+
+            {% else %}
+            <i class="bi bi-person-fill"></i>
+            {% endif %}
+
+          </span>
+
+          <span class="user-name">
+            {{ request.user.display_name|default:request.user.username }}
+          </span>
+
+        </button>
+
+        <ul class="dropdown-menu dropdown-menu-end shadow border-0">
+
+          <li>
+            <h6 class="dropdown-header">
+              {{ request.user.email }}
+            </h6>
+          </li>
+
+          <li>
+            <a class="dropdown-item" href="{% url 'profile_view' %}">
+              <i class="bi bi-person me-2"></i>
+              My Profile
+            </a>
+          </li>
+
+          <li>
+            <a class="dropdown-item" href="{% url 'dashboard_view' %}">
+              <i class="bi bi-speedometer2 me-2"></i>
+              Dashboard
+            </a>
+          </li>
+
+          <li>
+            <hr class="dropdown-divider">
+          </li>
+
+          <li>
+            <form method="POST" action="{% url 'logout_view' %}">
+
+              {% csrf_token %}
+
+              <button type="submit" class="dropdown-item text-danger">
+                <i class="bi bi-box-arrow-right me-2"></i>
+                Logout
+              </button>
+
+            </form>
+          </li>
+
+        </ul>
+
+      </div>
+
+      {% else %}
+
+      <a href="{% url 'login_view' %}" class="btn btn-login">
+        Login
+      </a>
+
+      <a href="{% url 'register_view' %}" class="btn btn-primary-custom">
+        Get Started
+        <i class="bi bi-arrow-right ms-1"></i>
+      </a>
+
+      {% endif %}
+
+    </div>
+
+  </div>
+
+  </div>
+
+</nav>
+
+{% endif %}

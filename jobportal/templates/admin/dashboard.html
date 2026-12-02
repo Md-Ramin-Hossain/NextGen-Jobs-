@@ -1,0 +1,570 @@
+{% extends 'master/base.html' %}
+{% load static %}
+
+{% block title %}
+Admin Dashboard | NextGen Jobs
+{% endblock title %}
+
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/admin-dashboard.css' %}">
+{% endblock extra_css %}
+
+
+{% block content %}
+
+<section class="admin-dashboard">
+
+    <div class="admin-layout">
+
+        <!-- =================================
+             SIDEBAR
+        ================================== -->
+
+        {% include 'admin/partials/admin-sidebar.html' %}
+
+
+        <!-- =================================
+             MAIN CONTENT
+        ================================== -->
+
+        <main class="admin-main-content">
+
+            <!-- MOBILE TOPBAR -->
+
+            <div class="admin-mobile-topbar">
+
+                <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+
+                    <i class="bi bi-list"></i>
+
+                </button>
+
+                <span class="mobile-brand">
+                    NextGen<span class="brand-highlight">Jobs</span>
+                </span>
+
+            </div>
+
+
+            <div class="admin-content-inner">
+
+                <!-- PAGE HEADER -->
+
+                <div class="dashboard-heading d-flex justify-content-between align-items-center flex-wrap gap-3"
+                    id="overview">
+
+                    <div>
+
+                        <h2>Admin Dashboard</h2>
+
+                        <p class="mb-0">
+                            Welcome back,
+                            {{ request.user.display_name|default:request.user.username }}!
+                            Here's your platform overview.
+                        </p>
+
+                    </div>
+
+                    <div class="admin-actions">
+
+                        <a href="{% url 'home_view' %}" class="btn btn-outline-secondary">
+
+                            <i class="bi bi-house"></i>
+                            Visit Website
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================
+                     CLICKABLE STATISTICS CARDS
+                ================================== -->
+
+                <div class="row g-4 mb-4">
+
+                    <!-- TOTAL USERS -->
+
+                    <div class="col-xl-3 col-md-6">
+
+                        <a href="{% url 'user_management_view' %}" class="stat-card stat-card-link"
+                            title="View All Users">
+
+                            <div class="stat-icon icon-blue">
+                                <i class="bi bi-people-fill"></i>
+                            </div>
+
+                            <h3>{{ total_users }}</h3>
+
+                            <p>Total Users</p>
+
+                        </a>
+
+                    </div>
+
+
+                    <!-- TOTAL JOB SEEKERS -->
+
+                    <div class="col-xl-3 col-md-6">
+
+                        <a href="{% url 'user_management_view' %}?user_type=Seeker" class="stat-card stat-card-link"
+                            title="View Job Seekers">
+
+                            <div class="stat-icon icon-green">
+                                <i class="bi bi-person-check-fill"></i>
+                            </div>
+
+                            <h3>{{ total_seekers }}</h3>
+
+                            <p>Total Job Seekers</p>
+
+                        </a>
+
+                    </div>
+
+
+                    <!-- TOTAL RECRUITERS -->
+
+                    <div class="col-xl-3 col-md-6">
+
+                        <a href="{% url 'user_management_view' %}?user_type=Recruiter" class="stat-card stat-card-link"
+                            title="View Recruiters">
+
+                            <div class="stat-icon icon-purple">
+                                <i class="bi bi-building"></i>
+                            </div>
+
+                            <h3>{{ total_recruiters }}</h3>
+
+                            <p>Total Recruiters</p>
+
+                        </a>
+
+                    </div>
+
+
+                    <!-- ADMINISTRATORS -->
+
+                    <div class="col-xl-3 col-md-6">
+
+                        <a href="{% url 'user_management_view' %}?user_type=Admin" class="stat-card stat-card-link"
+                            title="View Administrators">
+
+                            <div class="stat-icon icon-orange">
+                                <i class="bi bi-shield-lock-fill"></i>
+                            </div>
+
+                            <h3>{{ total_admins }}</h3>
+
+                            <p>Administrators</p>
+
+                        </a>
+
+                    </div>
+
+
+                    <!-- TOTAL JOBS -->
+
+                    <div class="col-xl-3 col-md-6">
+
+                        <a href="{% url 'admin_job_management_view' %}" class="stat-card stat-card-link"
+                            title="View All Jobs">
+
+                            <div class="stat-icon icon-green">
+                                <i class="bi bi-briefcase-fill"></i>
+                            </div>
+
+                            <h3>{{ total_jobs }}</h3>
+
+                            <p>Total Jobs</p>
+
+                        </a>
+
+                    </div>
+
+
+                    <!-- ACTIVE JOBS -->
+
+                    <div class="col-xl-3 col-md-6">
+
+                        <a href="{% url 'admin_job_management_view' %}" class="stat-card stat-card-link"
+                            title="View Active Jobs">
+
+                            <div class="stat-icon icon-blue">
+                                <i class="bi bi-check-circle-fill"></i>
+                            </div>
+
+                            <h3>{{ active_jobs }}</h3>
+
+                            <p>Active Jobs</p>
+
+                        </a>
+
+                    </div>
+
+
+                    <!-- EXPIRED JOBS -->
+
+                    <div class="col-xl-3 col-md-6">
+
+                        <a href="{% url 'admin_job_management_view' %}" class="stat-card stat-card-link"
+                            title="View Expired Jobs">
+
+                            <div class="stat-icon icon-red">
+                                <i class="bi bi-clock-history"></i>
+                            </div>
+
+                            <h3>{{ expired_jobs }}</h3>
+
+                            <p>Expired Jobs</p>
+
+                        </a>
+
+                    </div>
+
+
+                    <!-- TOTAL APPLICATIONS -->
+
+                    <div class="col-xl-3 col-md-6">
+
+                        <a href="{% url 'admin_application_management_view' %}" class="stat-card stat-card-link"
+                            title="View All Applications">
+
+                            <div class="stat-icon icon-purple">
+                                <i class="bi bi-file-earmark-text-fill"></i>
+                            </div>
+
+                            <h3>{{ total_applications }}</h3>
+
+                            <p>Total Applications</p>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================
+                     APPLICATION & PLATFORM OVERVIEW
+                ================================== -->
+
+                <div class="row g-4 mb-4">
+
+                    <!-- APPLICATION OVERVIEW -->
+
+                    <div class="col-lg-6">
+
+                        <div class="dashboard-panel">
+
+                            <h5 class="panel-title">
+                                <i class="bi bi-bar-chart-fill me-2"></i>
+                                Application Overview
+                            </h5>
+
+                            <div class="status-item">
+                                <span class="status-label">Pending</span>
+                                <span class="status-number">
+                                    {{ pending_applications }}
+                                </span>
+                            </div>
+
+                            <div class="status-item">
+                                <span class="status-label">Reviewed</span>
+                                <span class="status-number">
+                                    {{ reviewed_applications }}
+                                </span>
+                            </div>
+
+                            <div class="status-item">
+                                <span class="status-label">Shortlisted</span>
+                                <span class="status-number">
+                                    {{ shortlisted_applications }}
+                                </span>
+                            </div>
+
+                            <div class="status-item">
+                                <span class="status-label">Rejected</span>
+                                <span class="status-number">
+                                    {{ rejected_applications }}
+                                </span>
+                            </div>
+
+                            <div class="status-item">
+                                <span class="status-label">Hired</span>
+                                <span class="status-number">
+                                    {{ hired_applications }}
+                                </span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PLATFORM SUMMARY -->
+
+                    <div class="col-lg-6" id="categories">
+
+                        <div class="dashboard-panel">
+
+                            <h5 class="panel-title">
+                                <i class="bi bi-grid-fill me-2"></i>
+                                Platform Summary
+                            </h5>
+
+                            <div class="status-item">
+                                <span class="status-label">Total Categories</span>
+                                <span class="status-number">
+                                    {{ total_categories }}
+                                </span>
+                            </div>
+
+                            <div class="status-item">
+                                <span class="status-label">Total Users</span>
+                                <span class="status-number">
+                                    {{ total_users }}
+                                </span>
+                            </div>
+
+                            <div class="status-item">
+                                <span class="status-label">Total Jobs</span>
+                                <span class="status-number">
+                                    {{ total_jobs }}
+                                </span>
+                            </div>
+
+                            <div class="status-item">
+                                <span class="status-label">Total Applications</span>
+                                <span class="status-number">
+                                    {{ total_applications }}
+                                </span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================
+                     RECENT REGISTERED USERS
+                ================================== -->
+
+                <div class="dashboard-panel mb-4" id="users">
+
+                    <h5 class="panel-title">
+                        <i class="bi bi-person-plus-fill me-2"></i>
+                        Recent Registered Users
+                    </h5>
+
+                    <div class="table-responsive">
+
+                        <table class="table dashboard-table align-middle">
+
+                            <thead>
+
+                                <tr>
+                                    <th>Username</th>
+                                    <th>Email</th>
+                                    <th>User Type</th>
+                                    <th>Date Joined</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                {% for user in recent_users %}
+
+                                <tr>
+
+                                    <td>
+                                        {{ user.display_name|default:user.username }}
+                                    </td>
+
+                                    <td>
+                                        {{ user.email }}
+                                    </td>
+
+                                    <td>
+                                        {{ user.user_type|default:"N/A" }}
+                                    </td>
+
+                                    <td>
+                                        {{ user.date_joined|date:"d M Y" }}
+                                    </td>
+
+                                </tr>
+
+                                {% empty %}
+
+                                <tr>
+                                    <td colspan="4" class="text-center py-4">
+                                        No users found.
+                                    </td>
+                                </tr>
+
+                                {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================
+                     RECENTLY POSTED JOBS
+                ================================== -->
+
+                <div class="dashboard-panel mb-4" id="jobs">
+
+                    <h5 class="panel-title">
+                        <i class="bi bi-briefcase-fill me-2"></i>
+                        Recently Posted Jobs
+                    </h5>
+
+                    <div class="table-responsive">
+
+                        <table class="table dashboard-table align-middle">
+
+                            <thead>
+
+                                <tr>
+                                    <th>Job Title</th>
+                                    <th>Company / Recruiter</th>
+                                    <th>Category</th>
+                                    <th>Deadline</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                {% for job in recent_jobs %}
+
+                                <tr>
+
+                                    <td>
+                                        {{ job.title|default:job }}
+                                    </td>
+
+                                    <td>
+                                        {{ job.posted_by }}
+                                    </td>
+
+                                    <td>
+                                        {{ job.category }}
+                                    </td>
+
+                                    <td>
+                                        {{ job.deadline|date:"d M Y"|default:"N/A" }}
+                                    </td>
+
+                                </tr>
+
+                                {% empty %}
+
+                                <tr>
+                                    <td colspan="4" class="text-center py-4">
+                                        No jobs found.
+                                    </td>
+                                </tr>
+
+                                {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================
+                     RECENT APPLICATIONS
+                ================================== -->
+
+                <div class="dashboard-panel" id="applications">
+
+                    <h5 class="panel-title">
+                        <i class="bi bi-file-earmark-check-fill me-2"></i>
+                        Recent Applications
+                    </h5>
+
+                    <div class="table-responsive">
+
+                        <table class="table dashboard-table align-middle">
+
+                            <thead>
+
+                                <tr>
+                                    <th>Applicant</th>
+                                    <th>Job</th>
+                                    <th>Status</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                {% for application in recent_applications %}
+
+                                <tr>
+
+                                    <td>
+                                        {{ application.applied_by }}
+                                    </td>
+
+                                    <td>
+                                        {{ application.applied_job }}
+                                    </td>
+
+                                    <td>
+                                        {{ application.status }}
+                                    </td>
+
+                                </tr>
+
+                                {% empty %}
+
+                                <tr>
+                                    <td colspan="3" class="text-center py-4">
+                                        No applications found.
+                                    </td>
+                                </tr>
+
+                                {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</section>
+
+{% endblock content %}
+
+
+{% block extra_js %}
+
+<script src="{% static 'js/admin-dashboard.js' %}"></script>
+
+{% endblock extra_js %}

@@ -1,0 +1,350 @@
+
+{% extends 'master/base.html' %}
+{% load static %}
+
+{% block title %}
+Post a Job | NextGen Jobs
+{% endblock title %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/post-job.css' %}">
+{% endblock extra_css %}
+
+{% block content %}
+
+<section class="post-job-page">
+
+    <div class="container">
+
+        <!-- Page Heading -->
+        <div class="post-job-heading">
+            <div>
+                <span class="section-eyebrow">
+                    <i class="bi bi-briefcase-fill"></i>
+                    RECRUITER PORTAL
+                </span>
+
+                <h1>Post a New Job</h1>
+
+                <p>
+                    Find the right talent and grow your team with NextGen Jobs.
+                </p>
+            </div>
+
+            <a href="{% url 'browse_job_view' %}" class="back-link">
+                <i class="bi bi-arrow-left"></i>
+                Back to Jobs
+            </a>
+        </div>
+
+        <div class="row g-4 align-items-start">
+
+            <!-- Main Form -->
+            <div class="col-lg-8">
+
+                <div class="job-form-card">
+
+                    <div class="form-card-header">
+                        <div class="header-icon">
+                            <i class="bi bi-file-earmark-plus"></i>
+                        </div>
+
+                        <div>
+                            <h4>Create Job Listing</h4>
+                            <p>Complete the information below to publish your vacancy.</p>
+                        </div>
+                    </div>
+
+                    <div class="form-card-body">
+
+                        <form method="POST" id="postJobForm">
+
+                            {% csrf_token %}
+
+                            {% if form.non_field_errors %}
+                                <div class="alert alert-danger">
+                                    {{ form.non_field_errors }}
+                                </div>
+                            {% endif %}
+
+                            <!-- Section 1 -->
+                            <div class="form-section">
+
+                                <div class="form-section-title">
+                                    <span class="step-number">01</span>
+                                    <div>
+                                        <h5>Basic Information</h5>
+                                        <p>Tell candidates about the position.</p>
+                                    </div>
+                                </div>
+
+                                <div class="mb-4">
+                                    <label for="{{ form.title.id_for_label }}" class="form-label">
+                                        Job Title <span class="required">*</span>
+                                    </label>
+
+                                    {{ form.title }}
+
+                                    {% for error in form.title.errors %}
+                                        <small class="field-error">{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+
+                                <div class="row g-3">
+
+                                    <div class="col-md-6">
+                                        <label for="{{ form.category.id_for_label }}" class="form-label">
+                                            Job Category <span class="required">*</span>
+                                        </label>
+
+                                        {{ form.category }}
+
+                                        {% for error in form.category.errors %}
+                                            <small class="field-error">{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label for="{{ form.number_of_openings.id_for_label }}" class="form-label">
+                                            Number of Openings
+                                        </label>
+
+                                        {{ form.number_of_openings }}
+
+                                        {% for error in form.number_of_openings.errors %}
+                                            <small class="field-error">{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div class="section-divider"></div>
+
+                            <!-- Section 2 -->
+                            <div class="form-section">
+
+                                <div class="form-section-title">
+                                    <span class="step-number">02</span>
+                                    <div>
+                                        <h5>Job Description</h5>
+                                        <p>Describe the role and responsibilities.</p>
+                                    </div>
+                                </div>
+
+                                <div class="mb-4">
+                                    <label for="{{ form.description.id_for_label }}" class="form-label">
+                                        Job Description
+                                    </label>
+
+                                    {{ form.description }}
+
+                                    <small class="field-hint">
+                                        Explain the responsibilities, duties and expectations of this role.
+                                    </small>
+
+                                    {% for error in form.description.errors %}
+                                        <small class="field-error">{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+
+                                <div class="mb-2">
+                                    <label for="{{ form.skills_set.id_for_label }}" class="form-label">
+                                        Required Skills
+                                    </label>
+
+                                    {{ form.skills_set }}
+
+                                    <small class="field-hint">
+                                        Example: Python, Django, HTML, CSS, JavaScript
+                                    </small>
+
+                                    {% for error in form.skills_set.errors %}
+                                        <small class="field-error">{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+
+                            </div>
+
+                            <div class="section-divider"></div>
+
+                            <!-- Section 3 -->
+                            <div class="form-section">
+
+                                <div class="form-section-title">
+                                    <span class="step-number">03</span>
+                                    <div>
+                                        <h5>Compensation & Deadline</h5>
+                                        <p>Provide salary information and application deadline.</p>
+                                    </div>
+                                </div>
+
+                                <div class="row g-3">
+
+                                    <div class="col-md-6">
+                                        <label for="{{ form.salary.id_for_label }}" class="form-label">
+                                            Monthly Salary
+                                        </label>
+
+                                        <div class="input-group">
+                                            <span class="input-group-text">৳</span>
+                                            {{ form.salary }}
+                                        </div>
+
+                                        <small class="field-hint">
+                                            Enter the monthly salary amount.
+                                        </small>
+
+                                        {% for error in form.salary.errors %}
+                                            <small class="field-error">{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label for="{{ form.deadline.id_for_label }}" class="form-label">
+                                            Application Deadline
+                                        </label>
+
+                                        {{ form.deadline }}
+
+                                        {% for error in form.deadline.errors %}
+                                            <small class="field-error">{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <!-- Form Actions -->
+                            <div class="form-actions">
+
+                                <a href="{% url 'browse_job_view' %}" class="btn-cancel">
+                                    Cancel
+                                </a>
+
+                                <button type="submit" class="btn-publish">
+                                    <i class="bi bi-send-fill"></i>
+                                    Publish Job
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Right Sidebar -->
+            <div class="col-lg-4">
+
+                <div class="job-sidebar">
+
+                    <!-- Preview -->
+                    <div class="preview-card">
+
+                        <div class="preview-heading">
+                            <div>
+                                <span class="preview-label">LIVE PREVIEW</span>
+                                <h5>Job Overview</h5>
+                            </div>
+
+                            <i class="bi bi-eye"></i>
+                        </div>
+
+                        <div class="preview-content">
+
+                            <div class="preview-company-icon">
+                                <i class="bi bi-building"></i>
+                            </div>
+
+                            <h5 id="previewTitle">Your Job Title</h5>
+
+                            <p class="preview-category" id="previewCategory">
+                                Select a job category
+                            </p>
+
+                            <div class="preview-info">
+                                <div>
+                                    <i class="bi bi-cash-stack"></i>
+                                    <span id="previewSalary">Salary not specified</span>
+                                </div>
+
+                                <div>
+                                    <i class="bi bi-people"></i>
+                                    <span id="previewOpenings">Openings not specified</span>
+                                </div>
+
+                                <div>
+                                    <i class="bi bi-calendar-event"></i>
+                                    <span id="previewDeadline">Deadline not specified</span>
+                                </div>
+                            </div>
+
+                            <div class="preview-status">
+                                <span></span>
+                                Draft Preview
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Tips -->
+                    <div class="tips-card">
+
+                        <h5>
+                            <i class="bi bi-lightbulb"></i>
+                            Tips for a Great Job Post
+                        </h5>
+
+                        <ul>
+                            <li>
+                                <i class="bi bi-check-circle-fill"></i>
+                                Use a clear and specific job title.
+                            </li>
+
+                            <li>
+                                <i class="bi bi-check-circle-fill"></i>
+                                Describe responsibilities in detail.
+                            </li>
+
+                            <li>
+                                <i class="bi bi-check-circle-fill"></i>
+                                Mention the skills candidates need.
+                            </li>
+
+                            <li>
+                                <i class="bi bi-check-circle-fill"></i>
+                                Set a realistic application deadline.
+                            </li>
+                        </ul>
+
+                    </div>
+
+                    <!-- Help -->
+                    <div class="help-card">
+                        <i class="bi bi-headset"></i>
+                        <div>
+                            <h6>Need Help?</h6>
+                            <p>Make your job listing clear and informative to attract suitable candidates.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock content %}
+
+{% block extra_js %}
+<script src="{% static 'js/post-job.js' %}"></script>
+{% endblock extra_js %}

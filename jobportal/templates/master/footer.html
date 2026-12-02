@@ -1,0 +1,267 @@
+
+{% load static %}
+
+<footer class="main-footer">
+
+    <div class="container">
+
+        <div class="row gy-4">
+
+            <!-- Brand Information -->
+            <div class="col-lg-4 col-md-6">
+
+                <a href="{% url 'home_view' %}" class="footer-brand">
+                    <i class="bi bi-briefcase-fill"></i>
+                    NextGen<span>Jobs</span>
+                </a>
+
+                <p class="footer-description">
+                    Connecting talented people with great opportunities.
+                    Build your career and find the right talent with NextGen Jobs.
+                </p>
+
+                <div class="footer-social-links">
+
+                    <a href="https://www.facebook.com/MdRaminHossain20/"
+                       target="_blank" rel="noopener noreferrer"
+                       aria-label="Facebook">
+                        <i class="bi bi-facebook"></i>
+                    </a>
+
+                    <a href="#" aria-label="LinkedIn">
+                        <i class="bi bi-linkedin"></i>
+                    </a>
+
+                    <a href="#" aria-label="Twitter">
+                        <i class="bi bi-twitter-x"></i>
+                    </a>
+
+                    <a href="#" aria-label="Instagram">
+                        <i class="bi bi-instagram"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- Quick Links -->
+            <div class="col-lg-2 col-md-6">
+
+                <h5 class="footer-title">Quick Links</h5>
+
+                <ul class="footer-links">
+
+                    <li>
+                        <a href="{% url 'home_view' %}">Home</a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'browse_job_view' %}">Browse Jobs</a>
+                    </li>
+
+                    {% if request.user.is_authenticated %}
+
+                        <li>
+                            <a href="{% url 'dashboard_view' %}">Dashboard</a>
+                        </li>
+
+                        <li>
+                            <a href="{% url 'profile_view' %}">My Profile</a>
+                        </li>
+
+                    {% else %}
+
+                        <li>
+                            <a href="{% url 'login_view' %}">Login</a>
+                        </li>
+
+                        <li>
+                            <a href="{% url 'register_view' %}">Register</a>
+                        </li>
+
+                    {% endif %}
+
+                </ul>
+
+            </div>
+
+
+            <!-- Job Seeker Links -->
+            <div class="col-lg-3 col-md-6">
+
+                {% if request.user.is_authenticated and request.user.user_type == 'Recruiter' %}
+
+                    <h5 class="footer-title">Job Seekers</h5>
+
+                    <ul class="footer-links">
+
+                        <li>
+                            <a href="{% url 'candidate_list_view' %}">
+                                Manage Candidates
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="{% url 'browse_job_view' %}">
+                                Explore Jobs
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="{% url 'profile_view' %}">
+                                Company Profile
+                            </a>
+                        </li>
+
+                    </ul>
+
+                {% else %}
+
+                    <h5 class="footer-title">For Job Seekers</h5>
+
+                    <ul class="footer-links">
+
+                        <li>
+                            <a href="{% url 'browse_job_view' %}">
+                                Find Jobs
+                            </a>
+                        </li>
+
+                        {% if request.user.is_authenticated and request.user.user_type == 'Seeker' %}
+
+                            <li>
+                                <a href="{% url 'my_application_view' %}">
+                                    My Applications
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="{% url 'update_profile_view' %}">
+                                    Update Profile
+                                </a>
+                            </li>
+
+                        {% else %}
+
+                            <li>
+                                <a href="{% url 'register_view' %}">
+                                    Create Account
+                                </a>
+                            </li>
+
+                        {% endif %}
+
+                    </ul>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- Employer Links -->
+            <div class="col-lg-3 col-md-6">
+
+                {% if request.user.is_authenticated and request.user.user_type == 'Seeker' %}
+
+                    <h5 class="footer-title">For Employers</h5>
+
+                    <ul class="footer-links">
+
+                        <li>
+                            <a href="{% url 'register_view' %}">
+                                Become an Employer
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="{% url 'browse_job_view' %}">
+                                Explore Companies
+                            </a>
+                        </li>
+
+                    </ul>
+
+                {% elif request.user.is_authenticated and request.user.user_type == 'Recruiter' %}
+
+                    <h5 class="footer-title">Employer Tools</h5>
+
+                    <ul class="footer-links">
+
+                        <li>
+                            <a href="{% url 'post_job_view' %}">
+                                Post a Job
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="{% url 'candidate_list_view' %}">
+                                Manage Candidates
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="{% url 'update_profile_view' %}">
+                                Update Company Profile
+                            </a>
+                        </li>
+
+                    </ul>
+
+                {% else %}
+
+                    <h5 class="footer-title">For Employers</h5>
+
+                    <ul class="footer-links">
+
+                        <li>
+                            <a href="{% url 'register_view' %}">
+                                Become an Employer
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="{% url 'login_view' %}">
+                                Employer Login
+                            </a>
+                        </li>
+
+                    </ul>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+
+            <div class="row align-items-center gy-2">
+
+                <div class="col-md-6">
+
+                    <p class="copyright-text">
+                        &copy; {% now "Y" %} NextGen Jobs.
+                        All Rights Reserved.
+                    </p>
+
+                </div>
+
+                <div class="col-md-6 text-md-end">
+
+                    <p class="footer-credit">
+                        Designed with <i class="bi bi-heart-fill"></i>
+                        for better career opportunities.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</footer>

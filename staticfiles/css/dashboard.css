@@ -1,0 +1,715 @@
+/* =====================================
+   DASHBOARD GLOBAL
+===================================== */
+
+.dashboard-page {
+    min-height: 70vh;
+    color: #172b24;
+}
+
+.dashboard-page .card {
+    border: 1px solid #edf2ef;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(23, 43, 36, .035);
+}
+
+.section-heading h4 {
+    font-size: 21px;
+    font-weight: 800;
+    color: #172b24;
+    margin-bottom: 6px;
+}
+
+.section-heading p {
+    font-size: 14px;
+    color: #84918a;
+    margin-bottom: 0;
+}
+
+
+/* =====================================
+   WELCOME SECTION
+===================================== */
+
+.dashboard-welcome {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    min-height: 260px;
+    background: linear-gradient(120deg, #075c43, #087f5b, #16a36a);
+    border-radius: 24px;
+    box-shadow: 0 15px 35px rgba(8, 127, 91, .18);
+}
+
+.dashboard-welcome::before,
+.dashboard-welcome::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .08);
+    pointer-events: none;
+}
+
+.dashboard-welcome::before {
+    width: 260px;
+    height: 260px;
+    right: 8%;
+    top: -130px;
+}
+
+.dashboard-welcome::after {
+    width: 190px;
+    height: 190px;
+    right: 30%;
+    bottom: -120px;
+}
+
+.welcome-content {
+    position: relative;
+    z-index: 2;
+}
+
+.welcome-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 15px;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, .15);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.welcome-title {
+    color: #fff;
+    font-size: clamp(26px, 4vw, 36px);
+    font-weight: 800;
+}
+
+.welcome-description {
+    max-width: 540px;
+    color: rgba(255, 255, 255, .82);
+    line-height: 1.8;
+}
+
+.welcome-illustration {
+    font-size: 115px;
+    color: rgba(255, 255, 255, .18);
+    animation: welcomeFloat 4s ease-in-out infinite;
+}
+
+.welcome-btn,
+.welcome-secondary-btn {
+    transition: all .3s ease;
+}
+
+.welcome-btn:hover,
+.welcome-secondary-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .15);
+}
+
+.welcome-secondary-btn {
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, .65);
+    background: transparent;
+}
+
+.welcome-secondary-btn:hover {
+    background: #fff;
+    color: #087f5b;
+}
+
+@keyframes welcomeFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+
+/* =====================================
+   STATISTICS CARDS
+===================================== */
+
+.stat-card {
+    position: relative;
+    overflow: hidden;
+    height: 100%;
+    min-height: 170px;
+    padding: 23px;
+    border: 1px solid #edf2ef;
+    border-radius: 19px;
+    background: #fff;
+    transition: all .3s ease;
+}
+
+.stat-card:hover,
+.status-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(22, 163, 106, .12);
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.stat-card h3 {
+    color: #172b24;
+    font-size: 30px;
+    font-weight: 800;
+    margin-bottom: 4px;
+}
+
+.stat-card p {
+    color: #84918a;
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+.stat-green .stat-icon {
+    background: #e6f7ed;
+    color: #087f5b;
+}
+
+.stat-blue .stat-icon {
+    background: #e8f1ff;
+    color: #2563eb;
+}
+
+.stat-orange .stat-icon {
+    background: #fff7e6;
+    color: #d97706;
+}
+
+.stat-red .stat-icon {
+    background: #feecec;
+    color: #dc2626;
+}
+
+
+/* =====================================
+   APPLICATION STATUS CARDS
+===================================== */
+
+.status-card {
+    border: 1px solid #edf2ef;
+    border-radius: 18px;
+    padding: 22px;
+    background: #fff;
+    height: 100%;
+    transition: all .3s ease;
+}
+
+.status-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.status-card h3 {
+    font-size: 30px;
+    font-weight: 800;
+    color: #172b24;
+    margin-bottom: 4px;
+}
+
+.status-card p {
+    color: #77847e;
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+.status-pending .status-icon {
+    background: #fff7e6;
+    color: #d97706;
+}
+
+.status-reviewed .status-icon {
+    background: #e8f1ff;
+    color: #2563eb;
+}
+
+.status-shortlisted .status-icon {
+    background: #f3e8ff;
+    color: #9333ea;
+}
+
+.status-rejected .status-icon {
+    background: #feecec;
+    color: #dc2626;
+}
+
+.status-hired .status-icon {
+    background: #e6f7ed;
+    color: #087f5b;
+}
+
+
+/* =====================================
+   APPLICATION SUMMARY
+===================================== */
+
+.dashboard-page .card-body > .d-flex {
+    font-size: 14px;
+}
+
+.dashboard-page .card-body > .d-flex strong {
+    color: #172b24;
+    font-weight: 800;
+}
+
+.dashboard-page .card hr {
+    border-color: #edf2ef;
+    opacity: 1;
+}
+
+
+/* =====================================
+   CHART CARDS
+===================================== */
+
+.dashboard-chart-card {
+    border: 1px solid #edf2ef;
+    border-radius: 20px;
+    background: #fff;
+    transition: all .3s ease;
+}
+
+.dashboard-chart-card:hover {
+    box-shadow: 0 12px 28px rgba(23, 43, 36, .06);
+}
+
+.status-chart-wrapper {
+    position: relative;
+    height: 320px;
+    width: 100%;
+}
+
+.status-chart-wrapper canvas {
+    max-width: 100%;
+}
+
+
+/* =====================================
+   PROFILE PROGRESS
+===================================== */
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    color: #65736b;
+    font-size: 14px;
+}
+
+.progress-info strong {
+    color: #087f5b;
+}
+
+.dashboard-progress {
+    height: 11px;
+    border-radius: 50px;
+    background: #eaf1ed;
+    overflow: hidden;
+}
+
+.dashboard-progress .progress-bar {
+    background: linear-gradient(90deg, #087f5b, #22c58b);
+    border-radius: 50px;
+    transition: width 1.5s ease;
+}
+
+
+/* =====================================
+   QUICK ACTIONS
+===================================== */
+
+.quick-action-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.quick-action {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 14px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #34453d;
+    font-size: 14px;
+    font-weight: 600;
+    background: #f8fbf9;
+    transition: all .3s ease;
+}
+
+.quick-action:hover {
+    color: #087f5b;
+    background: #eaf7f0;
+    transform: translateX(5px);
+}
+
+.quick-action-icon {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    background: #e6f7ed;
+    color: #087f5b;
+    font-size: 17px;
+    flex-shrink: 0;
+}
+
+
+/* =====================================
+   TABLE
+===================================== */
+
+.dashboard-table {
+    min-width: 650px;
+}
+
+.dashboard-table thead {
+    background: #f7faf8;
+}
+
+.dashboard-table th {
+    padding: 17px 20px;
+    color: #718078;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    white-space: nowrap;
+    border-bottom: 1px solid #edf2ef;
+}
+
+.dashboard-table td {
+    padding: 17px 20px;
+    color: #43534a;
+    font-size: 14px;
+    vertical-align: middle;
+    border-bottom: 1px solid #f0f3f1;
+}
+
+.dashboard-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.dashboard-table tbody tr {
+    transition: background .2s ease;
+}
+
+.dashboard-table tbody tr:hover {
+    background: #f8fcf9;
+}
+
+.dashboard-table td strong {
+    color: #263b30;
+}
+
+.applicant-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    height: 32px;
+    padding: 0 8px;
+    border-radius: 10px;
+    background: #e6f7ed;
+    color: #087f5b;
+    font-weight: 700;
+}
+
+
+/* =====================================
+   APPLICANT CARDS
+===================================== */
+
+.applicant-card {
+    border: 1px solid #edf2ef;
+    border-radius: 18px;
+    transition: all .3s ease;
+}
+
+.applicant-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(23, 43, 36, .07);
+}
+
+.applicant-avatar {
+    width: 52px;
+    height: 52px;
+    object-fit: cover;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.applicant-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e6f7ed;
+    color: #087f5b;
+    font-size: 25px;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.status-badge.status-pending {
+    background: #fff7e6;
+    color: #d97706;
+}
+
+.status-badge.status-reviewed {
+    background: #e8f1ff;
+    color: #2563eb;
+}
+
+.status-badge.status-shortlisted {
+    background: #f3e8ff;
+    color: #9333ea;
+}
+
+.status-badge.status-rejected {
+    background: #feecec;
+    color: #dc2626;
+}
+
+.status-badge.status-hired {
+    background: #e6f7ed;
+    color: #087f5b;
+}
+
+
+/* =====================================
+   RECOMMENDED JOB CARDS
+===================================== */
+
+.recommended-job-card {
+    border: 1px solid #edf2ef;
+    border-radius: 18px;
+    transition: all .3s ease;
+    overflow: hidden;
+}
+
+.recommended-job-card:hover {
+    transform: translateY(-5px);
+    border-color: #16a36a;
+    box-shadow: 0 12px 28px rgba(22, 163, 106, .10);
+}
+
+.recommended-job-card .card-body {
+    display: flex;
+    flex-direction: column;
+}
+
+.recommended-job-card .btn {
+    margin-top: auto !important;
+}
+
+.job-category {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 6px 12px;
+    border-radius: 50px;
+    background: #e6f7ed;
+    color: #087f5b;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+/* =====================================
+   EMPTY STATES
+===================================== */
+
+.empty-state {
+    text-align: center;
+    color: #84918a;
+}
+
+.empty-state > i,
+.empty-icon {
+    font-size: 42px;
+    color: #a9cdb9;
+    margin-bottom: 12px;
+}
+
+.empty-state h5 {
+    color: #34453d;
+    font-weight: 700;
+    margin-top: 10px;
+}
+
+.empty-state p {
+    font-size: 14px;
+}
+
+
+/* =====================================
+   BUTTONS
+===================================== */
+
+.dashboard-page .btn-success {
+    background: #087f5b;
+    border-color: #087f5b;
+    transition: all .3s ease;
+}
+
+.dashboard-page .btn-success:hover {
+    background: #075c43;
+    border-color: #075c43;
+    transform: translateY(-2px);
+}
+
+.dashboard-page .btn-outline-success {
+    color: #087f5b;
+    border-color: #087f5b;
+}
+
+.dashboard-page .btn-outline-success:hover {
+    background: #087f5b;
+    border-color: #087f5b;
+    color: #fff;
+}
+
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 991px) {
+
+    .welcome-illustration {
+        font-size: 90px;
+    }
+
+    .status-chart-wrapper {
+        height: 300px;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .dashboard-welcome {
+        border-radius: 18px;
+        min-height: auto;
+    }
+
+    .welcome-title {
+        font-size: 26px;
+    }
+
+    .stat-card {
+        padding: 18px;
+        min-height: 155px;
+    }
+
+    .stat-card h3,
+    .status-card h3 {
+        font-size: 25px;
+    }
+
+    .status-card {
+        padding: 18px;
+    }
+
+    .status-chart-wrapper {
+        height: 280px;
+    }
+
+    .section-heading h4 {
+        font-size: 19px;
+    }
+
+    .dashboard-table th,
+    .dashboard-table td {
+        padding: 14px;
+    }
+
+}
+
+@media (max-width: 420px) {
+
+    .welcome-title {
+        font-size: 23px;
+    }
+
+    .welcome-label {
+        font-size: 10px;
+    }
+
+    .stat-card {
+        padding: 15px;
+        min-height: 145px;
+    }
+
+    .stat-card h3,
+    .status-card h3 {
+        font-size: 23px;
+    }
+
+    .status-card {
+        padding: 15px;
+    }
+
+    .stat-icon,
+    .status-icon {
+        width: 42px;
+        height: 42px;
+        font-size: 19px;
+    }
+
+    .status-chart-wrapper {
+        height: 250px;
+    }
+
+}
+
+
+/* =====================================
+   ACCESSIBILITY
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .dashboard-page *,
+    .dashboard-page *::before,
+    .dashboard-page *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+}

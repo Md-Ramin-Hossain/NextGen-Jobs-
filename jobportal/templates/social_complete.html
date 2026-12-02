@@ -1,0 +1,116 @@
+
+{% extends 'master/base.html' %}
+{% load static %}
+
+{% block title %}
+Complete Your Profile | NextGen Jobs
+{% endblock title %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/social_complete.css' %}">
+{% endblock extra_css %}
+
+{% block content %}
+
+<section class="social-complete-section">
+    <div class="container">
+        <div class="social-complete-card">
+
+            <div class="completion-icon">
+                <i class="bi bi-person-check"></i>
+            </div>
+
+            <span class="completion-label">ONE LAST STEP</span>
+
+            <h2>Welcome to NextGen Jobs!</h2>
+
+            <p class="completion-description">
+                Your Google account has been connected successfully.
+                Select your account type to continue.
+            </p>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="POST" action="{% url 'social_complete_view' %}">
+                {% csrf_token %}
+
+                <div class="account-type-options">
+
+                    <label class="account-type-card" for="seeker">
+                        <input
+                            type="radio"
+                            name="user_type"
+                            id="seeker"
+                            value="Seeker"
+                            required
+                        >
+
+                        <div class="account-type-content">
+                            <div class="account-type-icon seeker-icon">
+                                <i class="bi bi-search"></i>
+                            </div>
+
+                            <div class="account-type-text">
+                                <h5>I'm a Job Seeker</h5>
+                                <p>
+                                    Find jobs, explore opportunities and
+                                    build your career.
+                                </p>
+                            </div>
+
+                            <i class="bi bi-check-circle-fill selection-check"></i>
+                        </div>
+                    </label>
+
+                    <label class="account-type-card" for="recruiter">
+                        <input
+                            type="radio"
+                            name="user_type"
+                            id="recruiter"
+                            value="Recruiter"
+                            required
+                        >
+
+                        <div class="account-type-content">
+                            <div class="account-type-icon recruiter-icon">
+                                <i class="bi bi-building"></i>
+                            </div>
+
+                            <div class="account-type-text">
+                                <h5>I'm a Recruiter</h5>
+                                <p>
+                                    Post job opportunities and find
+                                    talented candidates.
+                                </p>
+                            </div>
+
+                            <i class="bi bi-check-circle-fill selection-check"></i>
+                        </div>
+                    </label>
+
+                </div>
+
+                <button type="submit" class="continue-btn">
+                    Continue to NextGen Jobs
+                    <i class="bi bi-arrow-right"></i>
+                </button>
+
+            </form>
+
+            <div class="completion-footer">
+                <i class="bi bi-shield-check"></i>
+                Your information is securely protected.
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock content %}

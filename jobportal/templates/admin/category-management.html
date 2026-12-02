@@ -1,0 +1,407 @@
+
+{% extends 'master/base.html' %}
+{% load static %}
+
+{% block title %}
+Category Management | NextGen Jobs
+{% endblock title %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/admin-dashboard.css' %}">
+<link rel="stylesheet" href="{% static 'css/category-management.css' %}">
+{% endblock extra_css %}
+
+{% block content %}
+
+<div class="admin-layout">
+
+    {% include 'admin/partials/admin-sidebar.html' %}
+
+    <main class="admin-main-content">
+
+        <section class="category-management">
+
+            <div class="container-fluid">
+
+                <!-- PAGE HEADER -->
+                <div class="category-page-header">
+
+                    <div>
+                        <h2>Category Management</h2>
+                        <p>Add and manage job categories on your platform.</p>
+                    </div>
+
+                    <a href="{% url 'admin_dashboard_view' %}"
+                       class="btn btn-outline-primary">
+                        <i class="bi bi-arrow-left"></i>
+                        Dashboard
+                    </a>
+
+                </div>
+
+                <!-- STATISTICS -->
+                <div class="category-summary-card">
+
+                    <div class="category-summary-icon">
+                        <i class="bi bi-grid-fill"></i>
+                    </div>
+
+                    <div>
+                        <span>Total Categories</span>
+                        <h3>{{ total_categories }}</h3>
+                    </div>
+
+                </div>
+
+                <div class="row g-4">
+
+                    <!-- ADD CATEGORY FORM -->
+                    <div class="col-lg-4">
+
+                        <div class="category-panel">
+
+                            <div class="category-panel-heading">
+                                <h5>
+                                    <i class="bi bi-plus-circle"></i>
+                                    Add New Category
+                                </h5>
+
+                                <p>Create a new job category.</p>
+                            </div>
+
+                            <form method="POST"
+                                  action="{% url 'add_category_view' %}">
+
+                                {% csrf_token %}
+
+                                <div class="mb-3">
+                                    <label for="categoryName" class="form-label">
+                                        Category Name
+                                    </label>
+
+                                    <input type="text"
+                                           name="name"
+                                           id="categoryName"
+                                           class="form-control"
+                                           placeholder="e.g. Software Engineering"
+                                           maxlength="200"
+                                           required>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary w-100">
+                                    <i class="bi bi-plus-lg"></i>
+                                    Add Category
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                    <!-- CATEGORY LIST -->
+                    <div class="col-lg-8">
+
+                        <div class="category-panel">
+
+                            <div class="category-panel-heading">
+                                <h5>All Categories</h5>
+                                <p>Manage your available job categories.</p>
+                            </div>
+
+                            <!-- CATEGORY SEARCH -->
+                            <div class="category-search-wrapper">
+
+                                <div class="category-search-box">
+
+                                    <i class="bi bi-search"></i>
+
+                                    <input type="text"
+                                           id="categorySearch"
+                                           class="form-control"
+                                           placeholder="Search categories..."
+                                           autocomplete="off">
+
+                                    <button type="button"
+                                            id="clearCategorySearch"
+                                            class="category-search-clear"
+                                            title="Clear Search"
+                                            aria-label="Clear search">
+                                        <i class="bi bi-eraser"></i>
+                                        <span>Clear</span>
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                            <!-- CATEGORY TABLE -->
+                            <div class="table-responsive">
+
+                                <table class="table align-middle category-table">
+
+                                    <thead>
+                                        <tr>
+                                            <th>#</th>
+                                            <th>Category Name</th>
+                                            <th>Total Jobs</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody id="categoryTableBody">
+
+                                        {% for category in categories %}
+
+                                        <tr class="category-row">
+
+                                            <td>{{ forloop.counter }}</td>
+
+                                            <td>
+                                                <strong>{{ category.name }}</strong>
+                                            </td>
+
+                                            <td>
+                                                <span class="badge bg-info-subtle text-info-emphasis">
+                                                    {{ category.job_count }}
+                                                </span>
+                                            </td>
+
+                                            <td>
+
+                                                <div class="d-flex gap-2 flex-wrap">
+
+                                                    <!-- EDIT BUTTON -->
+                                                    <button type="button"
+                                                            class="btn btn-sm btn-outline-primary"
+                                                            data-bs-toggle="modal"
+                                                            data-bs-target="#editCategoryModal{{ category.id }}">
+                                                        <i class="bi bi-pencil-square"></i>
+                                                        Edit
+                                                    </button>
+
+                                                    <!-- DELETE BUTTON -->
+                                                    <button type="button"
+                                                            class="btn btn-sm btn-outline-danger"
+                                                            data-bs-toggle="modal"
+                                                            data-bs-target="#deleteCategoryModal{{ category.id }}">
+                                                        <i class="bi bi-trash"></i>
+                                                        Delete
+                                                    </button>
+
+                                                </div>
+
+                                            </td>
+
+                                        </tr>
+
+                                        {% empty %}
+
+                                        <tr id="categoryEmptyState">
+                                            <td colspan="4" class="text-center py-5">
+                                                <i class="bi bi-folder-x empty-category-icon"></i>
+                                                <h6 class="mt-3">No Categories Found</h6>
+                                                <p class="text-muted mb-0">
+                                                    Add your first job category.
+                                                </p>
+                                            </td>
+                                        </tr>
+
+                                        {% endfor %}
+
+                                        <!-- SEARCH EMPTY STATE -->
+                                        {% if categories %}
+                                        <tr id="categoryEmptyState" style="display: none;">
+                                            <td colspan="4" class="text-center py-5">
+                                                <i class="bi bi-search empty-category-icon"></i>
+                                                <h6 class="mt-3">No Matching Categories</h6>
+                                                <p class="text-muted mb-0">
+                                                    Try searching with another category name.
+                                                </p>
+                                            </td>
+                                        </tr>
+                                        {% endif %}
+
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- =====================================
+                 CATEGORY MODALS
+            ===================================== -->
+
+            {% for category in categories %}
+
+                <!-- EDIT CATEGORY MODAL -->
+                <div class="modal fade"
+                     id="editCategoryModal{{ category.id }}"
+                     tabindex="-1"
+                     aria-hidden="true">
+
+                    <div class="modal-dialog modal-dialog-centered">
+
+                        <div class="modal-content border-0 shadow">
+
+                            <div class="modal-header">
+                                <h5 class="modal-title">
+                                    <i class="bi bi-pencil-square me-2"></i>
+                                    Edit Category
+                                </h5>
+
+                                <button type="button"
+                                        class="btn-close"
+                                        data-bs-dismiss="modal"
+                                        aria-label="Close">
+                                </button>
+                            </div>
+
+                            <form method="POST"
+                                  action="{% url 'edit_category_view' category.id %}">
+
+                                {% csrf_token %}
+
+                                <div class="modal-body">
+
+                                    <label class="form-label"
+                                           for="editCategory{{ category.id }}">
+                                        Category Name
+                                    </label>
+
+                                    <input type="text"
+                                           name="name"
+                                           id="editCategory{{ category.id }}"
+                                           class="form-control"
+                                           value="{{ category.name }}"
+                                           maxlength="200"
+                                           required>
+
+                                </div>
+
+                                <div class="modal-footer">
+
+                                    <button type="button"
+                                            class="btn btn-light"
+                                            data-bs-dismiss="modal">
+                                        Cancel
+                                    </button>
+
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="bi bi-check-circle me-1"></i>
+                                        Update Category
+                                    </button>
+
+                                </div>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- DELETE CATEGORY MODAL -->
+                <div class="modal fade"
+                     id="deleteCategoryModal{{ category.id }}"
+                     tabindex="-1"
+                     aria-hidden="true">
+
+                    <div class="modal-dialog modal-dialog-centered">
+
+                        <div class="modal-content border-0 shadow">
+
+                            <div class="modal-header">
+
+                                <h5 class="modal-title text-danger">
+                                    <i class="bi bi-exclamation-triangle me-2"></i>
+                                    Delete Category
+                                </h5>
+
+                                <button type="button"
+                                        class="btn-close"
+                                        data-bs-dismiss="modal"
+                                        aria-label="Close">
+                                </button>
+
+                            </div>
+
+                            <div class="modal-body">
+
+                                <p>
+                                    Are you sure you want to delete
+                                    <strong>{{ category.name }}</strong>?
+                                </p>
+
+                                {% if category.job_count > 0 %}
+
+                                    <div class="alert alert-warning">
+                                        <i class="bi bi-exclamation-circle me-2"></i>
+
+                                        This category is currently used by
+                                        <strong>{{ category.job_count }}</strong>
+                                        job(s). It cannot be deleted until those jobs are reassigned.
+                                    </div>
+
+                                {% else %}
+
+                                    <p class="text-muted small mb-0">
+                                        This action cannot be undone.
+                                    </p>
+
+                                {% endif %}
+
+                            </div>
+
+                            <div class="modal-footer">
+
+                                <button type="button"
+                                        class="btn btn-light"
+                                        data-bs-dismiss="modal">
+                                    Cancel
+                                </button>
+
+                                <form method="POST"
+                                      action="{% url 'delete_category_view' category.id %}">
+
+                                    {% csrf_token %}
+
+                                    <button type="submit"
+                                            class="btn btn-danger"
+                                            {% if category.job_count > 0 %}disabled{% endif %}>
+                                        <i class="bi bi-trash me-1"></i>
+                                        Confirm Delete
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </section>
+
+    </main>
+
+</div>
+
+{% endblock content %}
+
+{% block extra_js %}
+<script src="{% static 'js/category-management.js' %}"></script>
+{% endblock extra_js %}

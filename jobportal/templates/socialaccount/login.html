@@ -1,0 +1,58 @@
+
+{% extends "master/base.html" %}
+{% load static %}
+
+{% block title %}
+Continue with Google | NextGen Jobs
+{% endblock title %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/google_login.css' %}">
+{% endblock extra_css %}
+
+{% block content %}
+
+<section class="google-auth-section">
+    <div class="google-auth-card">
+
+        <div class="google-auth-icon">
+            <i class="bi bi-shield-lock-fill"></i>
+        </div>
+
+        <h2>Continue with Google</h2>
+
+        <p class="google-auth-subtitle">
+            You are about to sign in to NextGen Jobs using your Google account.
+        </p>
+
+        <div class="google-account-info">
+            <i class="bi bi-google"></i>
+            <div>
+                <h6>Google Account</h6>
+                <span>Secure authentication</span>
+            </div>
+        </div>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <button type="submit" class="google-confirm-btn">
+                <i class="bi bi-google"></i>
+                Continue with Google
+            </button>
+        </form>
+
+        <a href="{% url 'login_view' %}" class="google-back-link">
+            <i class="bi bi-arrow-left"></i>
+            Back to Login
+        </a>
+
+        <div class="google-security-note">
+            <i class="bi bi-shield-check"></i>
+            Your account is protected with secure Google authentication.
+        </div>
+
+    </div>
+</section>
+
+{% endblock content %}

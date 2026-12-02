@@ -1,0 +1,397 @@
+
+{% extends 'master/base.html' %}
+{% load static %}
+
+{% block title %}
+Application Management | NextGen Jobs
+{% endblock title %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/admin-dashboard.css' %}">
+<link rel="stylesheet" href="{% static 'css/application-management.css' %}">
+{% endblock extra_css %}
+
+{% block content %}
+
+<section class="admin-dashboard application-management-page">
+
+    <div class="admin-layout">
+
+        {% include 'admin/partials/admin-sidebar.html' %}
+
+        <main class="admin-main-content">
+
+            <!-- Mobile Topbar -->
+            <div class="admin-mobile-topbar">
+                <button type="button" id="sidebarToggle" class="sidebar-toggle">
+                    <i class="bi bi-list"></i>
+                </button>
+                <strong>Application Management</strong>
+            </div>
+
+            <div class="admin-content-inner">
+
+                <div class="container-fluid">
+
+                    <!-- Page Header -->
+                    <div class="page-header">
+                        <div>
+                            <h2>Application Management</h2>
+                            <p>Monitor and manage all job applications.</p>
+                        </div>
+
+                        <a href="{% url 'admin_dashboard_view' %}"
+                           class="btn btn-outline-primary">
+                            <i class="bi bi-grid-1x2"></i>
+                            Dashboard
+                        </a>
+                    </div>
+
+                    <!-- Statistics -->
+                    <div class="row g-3 mb-4">
+
+                        <div class="col-xl-4 col-md-6">
+                            <div class="application-stat-card">
+                                <div class="application-stat-icon total">
+                                    <i class="bi bi-file-earmark-text-fill"></i>
+                                </div>
+                                <div>
+                                    <span>Total Applications</span>
+                                    <h3>{{ total_applications }}</h3>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-xl-4 col-md-6">
+                            <div class="application-stat-card">
+                                <div class="application-stat-icon pending">
+                                    <i class="bi bi-hourglass-split"></i>
+                                </div>
+                                <div>
+                                    <span>Pending</span>
+                                    <h3>{{ pending_applications }}</h3>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-xl-4 col-md-6">
+                            <div class="application-stat-card">
+                                <div class="application-stat-icon reviewed">
+                                    <i class="bi bi-eye-fill"></i>
+                                </div>
+                                <div>
+                                    <span>Reviewed</span>
+                                    <h3>{{ reviewed_applications }}</h3>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-xl-4 col-md-6">
+                            <div class="application-stat-card">
+                                <div class="application-stat-icon shortlisted">
+                                    <i class="bi bi-star-fill"></i>
+                                </div>
+                                <div>
+                                    <span>Shortlisted</span>
+                                    <h3>{{ shortlisted_applications }}</h3>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-xl-4 col-md-6">
+                            <div class="application-stat-card">
+                                <div class="application-stat-icon rejected">
+                                    <i class="bi bi-x-circle-fill"></i>
+                                </div>
+                                <div>
+                                    <span>Rejected</span>
+                                    <h3>{{ rejected_applications }}</h3>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-xl-4 col-md-6">
+                            <div class="application-stat-card">
+                                <div class="application-stat-icon hired">
+                                    <i class="bi bi-person-check-fill"></i>
+                                </div>
+                                <div>
+                                    <span>Hired</span>
+                                    <h3>{{ hired_applications }}</h3>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Search and Filter -->
+                    <div class="application-filter-card mb-4">
+
+                        <form method="GET" class="row g-3 align-items-end">
+
+                            <div class="col-lg-8">
+                                <label class="form-label">Search Applications</label>
+
+                                <input
+                                    type="text"
+                                    name="q"
+                                    class="form-control"
+                                    placeholder="Search applicant, email, job title or company..."
+                                    value="{{ search_query }}">
+                            </div>
+
+                            <div class="col-lg-2">
+                                <label class="form-label">Application Status</label>
+
+                                <select name="status" class="form-select">
+
+                                    <option value="">All Status</option>
+
+                                    {% for value, label in status_choices %}
+                                        <option value="{{ value }}"
+                                            {% if selected_status == value %}selected{% endif %}>
+                                            {{ label }}
+                                        </option>
+                                    {% endfor %}
+
+                                </select>
+                            </div>
+
+                            <div class="col-lg-2 d-flex gap-2">
+
+                                <button type="submit" class="btn btn-primary w-100">
+                                    <i class="bi bi-search"></i>
+                                    Search
+                                </button>
+
+                                <a href="{% url 'admin_application_management_view' %}"
+                                   class="btn btn-outline-secondary">
+                                    <i class="bi bi-arrow-counterclockwise"></i>
+                                </a>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                    <!-- Application Table -->
+                    <div class="application-table-card">
+
+                        <div class="table-card-header">
+
+                            <div>
+                                <h5>All Applications</h5>
+                                <p>Review applicants and update their application status.</p>
+                            </div>
+
+                            <span class="application-total-badge">
+                                {{ page_obj.paginator.count }} Applications
+                            </span>
+
+                        </div>
+
+                        <div class="table-responsive">
+
+                            <table class="table align-middle application-management-table">
+
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Applicant</th>
+                                        <th>Job Information</th>
+                                        <th>Company</th>
+                                        <th>Applied Date</th>
+                                        <th>Resume</th>
+                                        <th>Status</th>
+                                        <th>Update Status</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+
+                                    {% for application in applications %}
+
+                                        <tr>
+
+                                            <td>{{ forloop.counter }}</td>
+
+                                            <!-- Applicant -->
+                                            <td>
+                                                <div class="applicant-info-cell">
+                                                    <strong>
+                                                        {{ application.applied_by.name|default:application.applied_by.seeker.username }}
+                                                    </strong>
+
+                                                    <small>
+                                                        {{ application.applied_by.seeker.email }}
+                                                    </small>
+                                                </div>
+                                            </td>
+
+                                            <!-- Job -->
+                                            <td>
+                                                <div class="application-job-info">
+                                                    <strong>
+                                                        {{ application.applied_job.title }}
+                                                    </strong>
+
+                                                    <small>
+                                                        {% if application.applied_job.category %}
+                                                            {{ application.applied_job.category.name }}
+                                                        {% else %}
+                                                            No Category
+                                                        {% endif %}
+                                                    </small>
+                                                </div>
+                                            </td>
+
+                                            <!-- Company -->
+                                            <td>
+                                                {{ application.applied_job.posted_by.company_name|default:"N/A" }}
+                                            </td>
+
+                                            <!-- Applied Date -->
+                                            <td>
+                                                {{ application.applied_at|date:"d M Y" }}
+                                            </td>
+
+                                            <!-- Resume -->
+                                            <td>
+                                                {% if application.resume %}
+                                                    <a href="{{ application.resume.url }}"
+                                                       target="_blank"
+                                                       rel="noopener noreferrer"
+                                                       class="resume-view-btn">
+                                                        <i class="bi bi-file-earmark-pdf"></i>
+                                                        View
+                                                    </a>
+                                                {% else %}
+                                                    <span class="text-muted">No Resume</span>
+                                                {% endif %}
+                                            </td>
+
+                                            <!-- Current Status -->
+                                            <td>
+                                                {% if application.status == 'Pending' %}
+                                                    <span class="application-status pending-status">Pending</span>
+                                                {% elif application.status == 'Reviewed' %}
+                                                    <span class="application-status reviewed-status">Reviewed</span>
+                                                {% elif application.status == 'Shortlisted' %}
+                                                    <span class="application-status shortlisted-status">Shortlisted</span>
+                                                {% elif application.status == 'Rejected' %}
+                                                    <span class="application-status rejected-status">Rejected</span>
+                                                {% elif application.status == 'Hired' %}
+                                                    <span class="application-status hired-status">Hired</span>
+                                                {% else %}
+                                                    <span class="application-status">{{ application.status }}</span>
+                                                {% endif %}
+                                            </td>
+
+                                            <!-- Update Status -->
+                                            <td>
+
+                                                <form method="POST"
+                                                      action="{% url 'admin_update_application_status_view' application.id %}"
+                                                      class="application-status-form">
+
+                                                    {% csrf_token %}
+
+                                                    <select name="status"
+                                                            class="form-select form-select-sm"
+                                                            required>
+
+                                                        {% for value, label in status_choices %}
+                                                            <option value="{{ value }}"
+                                                                {% if application.status == value %}selected{% endif %}>
+                                                                {{ label }}
+                                                            </option>
+                                                        {% endfor %}
+
+                                                    </select>
+
+                                                    <button type="submit"
+                                                            class="btn btn-sm btn-primary"
+                                                            title="Update Status">
+                                                        <i class="bi bi-check-lg"></i>
+                                                    </button>
+
+                                                </form>
+
+                                            </td>
+
+                                        </tr>
+
+                                    {% empty %}
+
+                                        <tr>
+                                            <td colspan="8" class="text-center py-5">
+
+                                                <i class="bi bi-file-earmark-x empty-application-icon"></i>
+
+                                                <h6 class="mt-3">No Applications Found</h6>
+
+                                                <p class="text-muted mb-0">
+                                                    No applications match your search.
+                                                </p>
+
+                                            </td>
+                                        </tr>
+
+                                    {% endfor %}
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                        <!-- Pagination -->
+                        {% if page_obj.has_other_pages %}
+
+                            <div class="application-pagination">
+
+                                <span>
+                                    Page {{ page_obj.number }}
+                                    of {{ page_obj.paginator.num_pages }}
+                                </span>
+
+                                <div class="d-flex gap-2">
+
+                                    {% if page_obj.has_previous %}
+                                        <a class="btn btn-sm btn-outline-primary"
+                                           href="?q={{ search_query|urlencode }}&status={{ selected_status|urlencode }}&page={{ page_obj.previous_page_number }}">
+                                            Previous
+                                        </a>
+                                    {% endif %}
+
+                                    {% if page_obj.has_next %}
+                                        <a class="btn btn-sm btn-outline-primary"
+                                           href="?q={{ search_query|urlencode }}&status={{ selected_status|urlencode }}&page={{ page_obj.next_page_number }}">
+                                            Next
+                                        </a>
+                                    {% endif %}
+
+                                </div>
+
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</section>
+
+{% endblock content %}
+
+{% block extra_js %}
+<script src="{% static 'js/admin-dashboard.js' %}"></script>
+{% endblock extra_js %}

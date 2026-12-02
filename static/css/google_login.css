@@ -1,0 +1,134 @@
+
+.google-auth-section {
+    min-height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 50px 20px;
+    background: #f5f8f7;
+}
+
+.google-auth-card {
+    width: 100%;
+    max-width: 470px;
+    padding: 45px 38px;
+    background: #ffffff;
+    border: 1px solid #e8eeeb;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 15px 45px rgba(20, 50, 35, 0.08);
+}
+
+.google-auth-icon {
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e8f7ef;
+    color: #16a36a;
+    border-radius: 18px;
+    font-size: 30px;
+}
+
+.google-auth-card h2 {
+    color: #172b24;
+    font-size: 25px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.google-auth-subtitle {
+    color: #718078;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 28px;
+}
+
+.google-account-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 17px;
+    margin-bottom: 25px;
+    text-align: left;
+    background: #f8faf9;
+    border: 1px solid #e8eeeb;
+    border-radius: 12px;
+}
+
+.google-account-info > i {
+    font-size: 25px;
+    color: #4285F4;
+}
+
+.google-account-info h6 {
+    margin: 0 0 4px;
+    color: #263a31;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.google-account-info span {
+    color: #87938c;
+    font-size: 12px;
+}
+
+.google-confirm-btn {
+    width: 100%;
+    min-height: 52px;
+    border: none;
+    border-radius: 10px;
+    background: #16a36a;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    transition: 0.3s ease;
+}
+
+.google-confirm-btn:hover {
+    background: #118455;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(22, 163, 106, 0.2);
+}
+
+.google-confirm-btn i {
+    margin-right: 9px;
+}
+
+.google-back-link {
+    display: inline-block;
+    margin-top: 23px;
+    color: #16a36a;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.google-back-link:hover {
+    color: #118455;
+}
+
+.google-security-note {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #edf1ef;
+    color: #87938c;
+    font-size: 12px;
+}
+
+.google-security-note i {
+    color: #16a36a;
+    margin-right: 5px;
+}
+
+@media (max-width: 576px) {
+    .google-auth-card {
+        padding: 35px 22px;
+    }
+
+    .google-auth-card h2 {
+        font-size: 22px;
+    }
+}
